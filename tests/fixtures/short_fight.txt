@@ -1,0 +1,40 @@
+name: Short fight
+# For the tests: rules made for 60 s.
+
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+delayed_explosion
+hellfire
+fire_wall
+
+priority:
+# Between the two resets of a combo, so it covers the big Hellfire.
+assault_bombardment if overheated.up and firestorm.cooldown > 1
+# Split on purpose: Cold Storm right after the big Hellfire, Fire Wall as soon as it is back.
+cold_storm if not overheated.up
+fire_wall if firestorm.cooldown > 0.4
+# Woven after a chain step.
+winters_illusion if flame_arrow.last or burst.last or pyroclasm.last
+# By hand, in the pause between Pyroclasm and Blaze.
+ice_chain if pyroclasm.last
+# ---- macro, held, goes before the hand-pressed skills below ----
+element_enhancement
+blaze
+winters_shackles
+bittercold_wind
+# ---- by hand ----
+wish
+# For the explosion to land before the fight ends.
+delayed_explosion if remaining < 5.4
+# Big Hellfire, with Delayed Explosion first.
+delayed_explosion if overheated.remains > 1.5 and (hellfire.cooldown < 0.6 or hellfire.cooldown < 10.6 and firestorm.cooldown > 1)
+hellfire if overheated.remains > 0.8 and (delayed_explosion.cooldown <= 0 or delayed_explosion.cooldown > overheated.remains - 1.5)
+# Outside combos, just before Wish.
+delayed_explosion if not overheated.up and wish.cooldown < 1.5
+# First Hellfire of a combo.
+hellfire if not overheated.up and (firestorm.cooldown < 1.5 or wish.cooldown < 4.3)
+# ---- macro, last ----
+firestorm
+flame_arrow_chain

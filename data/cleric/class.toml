@@ -1,0 +1,575 @@
+# What the Cleric consists of. Its numbers are in skills.toml and timing.toml next to this file.
+# The words are explained in docs/ADDING_A_CLASS.md. A Cleric needs no code of its own.
+# Left out, because they do no damage or never happen on a dummy: Lightning Strike Scattershot (needs a target in Stagger), Defiance,
+# Blessing of Regeneration, Summon Resurrection.
+
+name = "cleric"
+label = "Cleric"
+passives = ["empyrean_lords_grace", "earths_grace", "radiant_benediction"]
+
+# The two buttons are pressed in turn: the pause after one is short for the other (timing.toml).
+[[chains]]
+name = "retribution_chain"
+steps = ["earths_retribution", "thunder_and_lightning"]
+main = true
+window = 3.0                  # taken from the Sorcerer
+[[chains]]
+name = "judgment_chain"
+steps = ["judgment_thunder", "divine_punishment"]
+window = 3.0
+
+[[skills]]
+name = "earths_retribution"
+label = "Earth's Retribution"
+steps = [{ land = "earths_retribution", after = "earths_retribution" }]
+unlocks = [
+  { spec = 1, mp_times = 1.2, skills = ["earths_retribution", "thunder_and_lightning", "discharge"] },
+  { spec = 2, no_damage = "says +20% Discharge chance, but 1,004 chances with it gave 49% and 829 without it 50% (NotMeter)", note = true },
+]
+[[skills]]
+name = "thunder_and_lightning"
+label = "Thunder and Lightning"
+level_of = "earths_retribution"
+steps = [{ land = "thunder_and_lightning", after = "thunder_and_lightning" }]
+[[skills]]
+name = "discharge"            # third step of that button, but only by chance, so it is opened and not part of the chain
+label = "Discharge"
+level_of = "earths_retribution"
+opened = true
+steps = [{ land = "discharge", after = "discharge" }]
+[[skills]]
+name = "judgment_thunder"
+label = "Judgment Thunder"
+steps = [{ land = "judgment_thunder", after = "judgment_thunder" }]
+unlocks = [
+  { spec = 1, mp_times = 0.8, skills = ["judgment_thunder", "divine_punishment"] },
+  { spec = 2, hit_times = 1.12, skills = ["judgment_thunder", "divine_punishment"] },
+  { spec = 3, no_damage = "slows the enemy's Combat Speed" },
+  { spec = 4, no_damage = "may Root the target" },
+]
+[[skills]]
+name = "divine_punishment"
+label = "Divine Punishment"
+level_of = "judgment_thunder"
+steps = [
+  { land = "divine_punishment", after = "divine_punishment" },
+  { land = "divine_punishment", after = "divine_punishment", spec = 5, of = "judgment_thunder" }, # a second whole hit: 2,628 hits from 1,316 casts (NotMeter)
+]
+[[skills]]
+name = "bolt"
+label = "Bolt"
+steps = [{ land = "bolt", after = "bolt" }]
+unlocks = [
+  { spec = 1, no_damage = "may Stun the target" },
+  { spec = 3, charge_faster = 1.3, skills = ["bolt", "bolt_1", "bolt_2"] },
+  { spec = 4, hit_times = 1.2 },
+]
+[[skills]]
+name = "bolt_1"
+label = "Bolt, level 1"
+button = "bolt"
+steps = [{ land = "bolt", after = "bolt" }]
+[[skills]]
+name = "bolt_2"
+label = "Bolt, level 2"
+button = "bolt"
+steps = [{ land = "bolt", after = "bolt" }]
+[[skills]]
+name = "chain_of_torment"
+label = "Chain of Torment"
+steps = [
+  { land = "chain_of_torment", after = "chain_of_torment" },
+  { burn = "chain_of_torment_burn", after = "chain_of_torment" },
+  { give = "chain_of_torment", after = "chain_of_torment", lasts = "chain_of_torment_burn.duration" },
+  { give = "condemnation", after = "self_buff", lasts = 3 },
+]
+unlocks = [
+  { spec = 1, no_damage = "slows the target" },
+  { spec = 2, add = { "chain_of_torment_burn.duration" = 3 } },
+  { spec = 3, no_damage = "may knock the target down" },
+  { spec = 5, add = { "chain_of_torment_burn.tick_every" = -0.5 }, unchecked = "burns twice as fast" },
+]
+[[skills]]
+name = "debilitating_mark"
+label = "Debilitating Mark"
+steps = [
+  { land = "debilitating_mark", after = "debilitating_mark" },
+  { burn = "debilitating_mark_burn", after = "debilitating_mark" },
+  { give = "debilitating_mark", after = "debilitating_mark", lasts = "debilitating_mark_burn.duration" },
+  { give = "condemnation", after = "self_buff", lasts = 2 },
+]
+unlocks = [
+  { spec = 1, mp_add = -250 },
+  { spec = 3, no_damage = "may Stun the target" },
+  { spec = 4, no_damage = "the target does less damage" },
+  { spec = 5, add = { "debilitating_mark_burn.tick_every" = -0.5 }, unchecked = "burns twice as fast" },
+]
+[[skills]]
+name = "condemnation"
+label = "Condemnation"
+during = "condemnation"       # stays open for the whole time, whatever you cast (LOG)
+steps = [{ land = "condemnation", after = "condemnation" }]
+unlocks = [
+  { spec = 2, hit_times = 1.12 },
+  { spec = 3, no_damage = "may Root the target" },
+  { spec = 5, cooldown_add = -3, unchecked = "no cooldown" },
+]
+[[skills]]
+name = "divine_aura"
+label = "Divine Aura"
+steps = [{ launch = "divine_aura" }]
+unlocks = [
+  { spec = 1, no_damage = "slows the target" },
+  { spec = 2, no_damage = "hits several targets" },
+  { spec = 3, hits_faster = 1.5, delays = ["divine_aura_step"] },
+  { spec = 4, add = { divine_aura_lasts = 3 } },
+  { spec = 5, cooldown_add = -10 },
+]
+[[skills]]
+name = "prayer_of_amplification"
+label = "Prayer of Amplification"
+stigma = true
+steps = [{ give = "prayer_of_amplification", after = "self_buff" }]
+[[skills]]
+name = "earth_punishment"
+label = "Earth Punishment"
+stigma = true
+steps = [
+  { land = "earth_punishment", after = "earth_punishment" },
+  { burn = "earth_punishment_burn", after = "earth_punishment" },
+  { give = "earths_blessing", after = "earths_blessing", lasts = "earths_blessing_lasts" },
+]
+unlocks = [
+  { level = 5, add = { "earth_punishment_burn.tick_every" = -0.5 } },
+  { level = 20, add = { earths_blessing_lasts = 10 } },
+]
+[[skills]]
+name = "noble_aura"
+label = "Noble Aura"
+stigma = true
+steps = [{ give = "noble_aura", after = "self_buff", lasts = 300 }]
+unlocks = [
+  { level = 15, hit_times = 1.3, unchecked = "+30% on targets with Incapacitated Immunity, counted on every target" },
+  { level = 20, add = { noble_aura_every = -1 }, unchecked = "attacks every second" },
+]
+[[skills]]
+name = "power_burst"
+label = "Power Burst"
+stigma = true
+steps = [{ land = "power_burst", after = "power_burst" }]
+unlocks = [{ level = 5, faster = 1.2, delays = ["power_burst"] }]
+[[skills]]
+name = "voice_of_doom"
+label = "Voice of Doom"
+stigma = true
+steps = [
+  { land = "voice_of_doom", after = "voice_of_doom" },
+  { burn = "voice_of_doom_burn", after = "voice_of_doom" },
+]
+unlocks = [
+  { level = 15, no_damage = "less Critical Hit Resist on the target", note = true },
+  { level = 20, add = { "voice_of_doom_burn.tick_every" = -0.5 }, unchecked = "burns twice as fast" },
+]
+[[skills]]
+name = "root"
+label = "Root"
+stigma = true
+steps = [{ land = "root", after = "root" }]
+unlocks = [{ level = 20, no_damage = "double damage over time on Rooted targets; this one counts as not Rooted", note = true }]
+[[skills]]
+name = "assault_mark"
+label = "Assault Mark"
+stigma = true
+fixed_cooldown = true
+steps = [
+  { land = "assault_mark", after = "assault_mark" },
+  { give = "assault_mark", after = "assault_mark", lasts = 5, level = 5, of = "assault_mark" },
+]
+# Healing: no damage, but it takes casting time.
+[[skills]]
+name = "healing_light"
+label = "Healing Light"
+nothing = "heals"
+unlocks = [
+  { spec = 1, uses_add = 2 },
+  { spec = 2, no_damage = "heals more" },
+  { spec = 3, no_damage = "removes debuffs" },
+  { spec = 4, no_damage = "heals more" },
+  { spec = 5, cooldown_add = -2 },
+]
+[[skills]]
+name = "radiant_recovery"
+label = "Radiant Recovery"
+nothing = "heals"
+unlocks = [
+  { spec = 1, no_damage = "removes debuffs" },
+  { spec = 2, uses_add = 1 },
+  { spec = 3, cooldown_add = -4 },
+  { spec = 4, no_damage = "heals more" },
+  { spec = 5, no_damage = "heals more" },
+]
+[[skills]]
+name = "light_of_regeneration"
+label = "Light of Regeneration"
+nothing = "heals"
+unlocks = [
+  { spec = 1, no_damage = "Defense" },
+  { spec = 2, no_damage = "heals more" },
+  { spec = 3, no_damage = "heals more" },
+  { spec = 4, no_damage = "Move Speed" },
+  { spec = 5, no_damage = "Damage Tolerance" },
+]
+[[skills]]
+name = "yustiels_power"
+label = "Yustiel's Power"
+stigma = true
+nothing = "protects"
+[[skills]]
+name = "absolution"
+label = "Absolution"
+stigma = true
+nothing = "heals"
+[[skills]]
+name = "benevolence"
+label = "Benevolence"
+stigma = true
+nothing = "heals"
+[[skills]]
+name = "salvation"
+label = "Salvation"
+stigma = true
+nothing = "protects"
+[[skills]]
+name = "light_of_protection"
+label = "Light of Protection"
+stigma = true
+nothing = "a toggle; the stat screen has its boost while it is on"
+
+[[sources]]
+name = "earths_retribution"
+label = "Earth's Retribution"
+element = "earth"
+kind = "own"
+skill = "earths_retribution"
+never_parried = { spec = 5, of = "earths_retribution" }
+multi_hit = { points = 50, spec = 3, of = "earths_retribution" }
+[[sources]]
+name = "thunder_and_lightning"
+label = "Thunder and Lightning"
+element = "wind"
+kind = "own"
+skill = "thunder_and_lightning"
+never_parried = { spec = 5, of = "earths_retribution" }
+multi_hit = { points = 50, spec = 3, of = "earths_retribution" }
+[[sources]]
+name = "discharge"
+label = "Discharge"
+element = "wind"
+kind = "own"
+skill = "discharge"
+never_parried = { spec = 5, of = "earths_retribution" }
+multi_hit = { points = 50, spec = 3, of = "earths_retribution" }
+[[sources]]
+name = "judgment_thunder"
+label = "Judgment Thunder"
+element = "wind"
+kind = "own"
+skill = "judgment_thunder"
+[[sources]]
+name = "divine_punishment"
+label = "Divine Punishment"
+element = "wind"
+kind = "own"
+skill = "divine_punishment"
+[[sources]]
+name = "bolt"
+label = "Bolt"
+element = "wind"
+kind = "own"
+skill = "bolt"
+always_crit = { spec = 5, of = "bolt" }
+[[sources]]
+name = "chain_of_torment"
+label = "Chain of Torment"
+element = "earth"
+kind = "own"
+skill = "chain_of_torment"
+never_parried = { spec = 5, of = "chain_of_torment" }
+[[sources]]
+name = "chain_of_torment_burn"
+label = "Chain of Torment, burn"
+element = "earth"
+kind = "burn"
+share_of = "chain_of_torment"
+burns_as = "chain_of_torment_burn"
+[[sources]]
+name = "debilitating_mark"
+label = "Debilitating Mark"
+element = "wind"
+kind = "own"
+skill = "debilitating_mark"
+never_parried = { spec = 5, of = "debilitating_mark" }
+[[sources]]
+name = "debilitating_mark_burn"
+label = "Debilitating Mark, burn"
+element = "wind"
+kind = "burn"
+share_of = "debilitating_mark"
+burns_as = "debilitating_mark_burn"
+[[sources]]
+name = "condemnation"
+label = "Condemnation"
+element = "earth"
+kind = "own"
+skill = "condemnation"
+[[sources]]
+name = "divine_aura"          # locks your buffs at the cast and has the smaller crits of summons, like the Sorcerer's (LOG)
+label = "Divine Aura"
+element = "earth"
+kind = "summon"
+skill = "divine_aura"
+volley = { first = "divine_aura_first", every = "divine_aura_step", lasts = "divine_aura_lasts" }
+[[sources]]
+name = "earth_punishment"
+label = "Earth Punishment"
+element = "earth"
+kind = "own"
+skill = "earth_punishment"
+[[sources]]
+name = "earth_punishment_burn"
+label = "Earth Punishment, burn"
+element = "earth"
+kind = "burn"
+share_of = "earth_punishment"
+burns_as = "earth_punishment_burn"
+[[sources]]
+name = "noble_aura"           # uses the buffs of the moment, crits like you, and never Multi-Hits (LOG)
+label = "Noble Aura"
+element = "earth"
+kind = "triggered"
+skill = "noble_aura"
+[[sources]]
+name = "empyrean_lords_grace" # a passive, but it does Multi-Hit (LOG)
+label = "Empyrean Lord's Grace"
+element = "earth"
+kind = "own"
+passive = "empyrean_lords_grace"
+[[sources]]
+name = "power_burst"
+label = "Power Burst"
+element = "earth"
+kind = "own"
+skill = "power_burst"
+always_crit = { level = 10, of = "power_burst" }
+[[sources]]
+name = "voice_of_doom"
+label = "Voice of Doom"
+element = "earth"
+kind = "own"
+skill = "voice_of_doom"
+[[sources]]
+name = "voice_of_doom_burn"
+label = "Voice of Doom, burn"
+element = "earth"
+kind = "burn"
+share_of = "voice_of_doom"
+burns_as = "voice_of_doom_burn"
+[[sources]]
+name = "root"
+label = "Root"
+element = "earth"
+kind = "own"
+skill = "root"
+[[sources]]
+name = "assault_mark"
+label = "Assault Mark"
+element = "physical"
+kind = "own"
+skill = "assault_mark"
+
+[[buffs]]
+name = "prayer_of_amplification"
+label = "Prayer of Amplification"
+from = "prayer_of_amplification"
+show = true
+[[buffs]]
+name = "earths_blessing"      # what it does below level 10 is not known; nothing was seen in the log
+label = "Earth's Blessing"
+from = "earth_punishment"
+show = true
+[[buffs]]
+name = "chain_of_torment"
+label = "Chain of Torment"
+from = "chain_of_torment"
+show = true
+[[buffs]]
+name = "debilitating_mark"
+label = "Debilitating Mark"
+from = "debilitating_mark"
+show = true
+[[buffs]]
+name = "condemnation"
+label = "Condemnation"
+[[buffs]]
+name = "noble_aura"
+label = "Noble Aura"
+from = "noble_aura"
+[[buffs]]
+name = "radiant_benediction"
+label = "Radiant Benediction"
+[[buffs]]
+name = "assault_mark"
+label = "Assault Mark"
+from = "assault_mark"
+
+[[procs]]
+name = "empyrean_lords_grace"
+level = 1
+of = "empyrean_lords_grace"
+except = ["empyrean_lords_grace"]
+every = "empyrean_lords_grace.interval"
+then = [{ land = "empyrean_lords_grace" }]
+[[procs]]
+name = "noble_aura"
+during = ["noble_aura"]
+except = ["empyrean_lords_grace"]
+every = "noble_aura_every"
+then = [{ land = "noble_aura" }]
+[[procs]]
+name = "radiant_benediction"
+level = 1
+of = "radiant_benediction"
+every = 10
+then = [{ give = "radiant_benediction", lasts = 10 }]
+[[procs]]
+name = "open_discharge"
+from = ["thunder_and_lightning"]
+chance = "discharge_chance"
+then = [{ open = "discharge", lasts = 3 }]
+[[procs]]
+name = "discharge"
+from = ["discharge"]
+spec = 4
+of = "earths_retribution"
+then = [{ sooner = "bolt", by = 7 }]
+[[procs]]
+name = "condemnation"
+from = ["condemnation"]
+spec = 1
+of = "condemnation"
+then = [{ gain_mp = 100 }]
+
+[[mods]]
+during = "prayer_of_amplification"
+attack = 20
+[[mods]]
+during = "prayer_of_amplification"
+attack = 15
+level = 20
+of = "prayer_of_amplification"
+[[mods]]
+during = "prayer_of_amplification"
+boost = 20
+level = 5
+of = "prayer_of_amplification"
+[[mods]]                      # x1.5 on two passives. The stat screen has them once, so half of them comes on top
+during = "prayer_of_amplification"
+only = ["empyrean_lords_grace"]
+hit_times = 1.5
+level = 10
+of = "prayer_of_amplification"
+[[mods]]
+during = "prayer_of_amplification"
+critical_hit = "half_of_lords_grace_crit"
+double = "half_of_lords_grace_double"
+level = 10
+of = "prayer_of_amplification"
+[[mods]]
+during = "prayer_of_amplification"
+crit_damage = "half_of_earths_grace"
+level = 15
+of = "prayer_of_amplification"
+[[mods]]                      # half of it for the party, in the text
+for = "party"
+during = "earths_blessing"
+double = 5
+level = 10
+of = "earth_punishment"
+[[mods]]
+for = "party"
+during = "earths_blessing"
+attack = 5
+level = 15
+of = "earth_punishment"
+[[mods]]
+during = "earths_blessing"
+double = 10
+level = 10
+of = "earth_punishment"
+[[mods]]
+during = "earths_blessing"
+attack = 10
+level = 15
+of = "earth_punishment"
+[[mods]]                      # less Damage Tolerance on the target, so it joins your damage boosts. INFERRED
+for = "all"
+during = "chain_of_torment"
+boost = 5
+[[mods]]
+for = "all"
+during = "chain_of_torment"
+boost = 10
+spec = 4
+of = "chain_of_torment"
+[[mods]]                      # nothing on a dummy, whose Defense is not known
+for = "all"
+during = "debilitating_mark"
+defense = -15
+spec = 2
+of = "debilitating_mark"
+[[mods]]
+only = ["bolt"]
+accuracy = 300
+spec = 2
+of = "bolt"
+[[mods]]
+only = ["condemnation"]
+critical_hit = 300
+spec = 4
+of = "condemnation"
+[[mods]]
+only = ["noble_aura"]
+critical_hit = 200
+level = 5
+of = "noble_aura"
+[[mods]]
+during = "debilitating_mark"
+only = ["noble_aura"]
+hit_times = 1.2
+level = 10
+of = "noble_aura"
+[[mods]]
+during = "radiant_benediction"
+element_boost = "radiant_element"
+[[mods]]
+during = "assault_mark"
+attack = 20
+# A toggle for you and your party, who get all of it (its text at level 20). Your stat screen has it at the level in [on_screen]. 5 and 15 give 10% Incoming Heal and Max HP.
+[[mods]]
+for = "all"
+on_screen = true
+boost = "light_of_protection_boost"
+level = 1
+of = "light_of_protection"
+[[mods]]
+for = "all"
+on_screen = true
+accuracy = 100
+level = 10
+of = "light_of_protection"
+[[mods]]
+for = "all"
+on_screen = true
+perfect = 10
+level = 20
+of = "light_of_protection"

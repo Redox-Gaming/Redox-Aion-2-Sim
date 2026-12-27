@@ -1,0 +1,566 @@
+# What the Chanter consists of. Its numbers are in skills.toml and timing.toml next to this file.
+# The words are explained in docs/ADDING_A_CLASS.md. A Chanter needs no code of its own.
+# Left out: Crushing Blow (only a fan site has it; no key casts it and Impactful Crush's tooltip shows no chain), Gust Rampage (needs one in Stagger), Raging Spell (needs one in Stagger or stunned), Tremor Crush and Surging Strike (only after a
+# dodge or in flight), Defiance and Crushing Strike. Heat Wave Blow after a block is left out too; Rushing Smash 3 can still light it.
+
+name = "chanter"
+label = "Chanter"
+passives = ["earths_promise", "winds_promise"]
+
+# The two buttons are pressed in turn: the pause after one is short for the other (timing.toml).
+[[chains]]
+name = "onslaught_chain"
+steps = ["onslaught", "resonance_crush", "bolt_crush", "storm_chain"]
+main = true
+window = 3.0                  # taken from the Sorcerer
+[[chains]]
+name = "incandescent_chain"
+steps = ["incandescent_blow", "bursting_blow"]
+window = 3.0
+[[chains]]
+name = "dark_crush_chain"
+steps = ["dark_crush", "piercing_strike"]
+window = 3.0
+
+[[skills]]
+name = "onslaught"
+label = "Onslaught"
+steps = [
+  { land = "onslaught", after = "onslaught" },
+  { land = "onslaught", after = "onslaught" },
+  { sooner = "spinning_strike", by = 1, spec = 4 }, # once per cast, whatever the number of hits (LOG)
+]
+unlocks = [
+  { spec = 1, mp_times = 1.2, skills = ["onslaught", "resonance_crush", "bolt_crush", "storm_chain"] },
+  { spec = 2, no_damage = "absorbs HP" },
+]
+[[skills]]
+name = "resonance_crush"
+label = "Resonance Crush"
+level_of = "onslaught"
+steps = [
+  { launch = "resonance_crush" },
+  { sooner = "spinning_strike", by = 1, spec = 4 },
+]
+[[skills]]
+name = "bolt_crush"
+label = "Bolt Crush"
+level_of = "onslaught"
+steps = [
+  { land = "bolt_crush", after = "bolt_crush" },
+  { sooner = "spinning_strike", by = 1, spec = 4 },
+]
+[[skills]]
+name = "storm_chain"
+label = "Storm Chain"
+level_of = "onslaught"
+needs = { skill = "onslaught", spec = 5 }
+steps = [
+  { land = "storm_chain", after = "storm_chain" },
+  { sooner = "spinning_strike", by = 1, spec = 4 },
+]
+[[skills]]
+name = "incandescent_blow"
+label = "Incandescent Blow"
+steps = [
+  { land = "incandescent_blow", after = "incandescent_blow" },
+  { land = "incandescent_blow", after = "incandescent_blow_second" },
+]
+unlocks = [
+  { spec = 1, mp_times = 0.8, skills = ["incandescent_blow", "bursting_blow"] },
+  { spec = 3, hit_times = 1.12, skills = ["incandescent_blow", "bursting_blow"] },
+  { spec = 4, no_damage = "less Accuracy on the target" },
+]
+[[skills]]
+name = "bursting_blow"
+label = "Bursting Blow"
+level_of = "incandescent_blow"
+steps = [{ land = "bursting_blow", after = "bursting_blow" }]
+[[skills]]
+name = "spinning_strike"
+label = "Spinning Strike"
+steps = [
+  { land = "spinning_strike", after = "spinning_strike" },
+  { give = "spinning_strike", after = "spinning_strike_buff", lasts = 30 },
+  { give = "dark_crush", after = "self_buff", lasts = 2 },
+]
+unlocks = [
+  { spec = 1, cooldown_add = -5 },
+  { spec = 2, no_damage = "Heal Boost" },
+  { spec = 3, hit_times = 1.2 },
+  { spec = 4, no_damage = "may Seal the target" },
+]
+[[skills]]
+name = "dark_crush"
+label = "Dark Crush"
+during = "dark_crush"
+steps = [{ land = "dark_crush", after = "dark_crush" }]
+unlocks = [
+  { spec = 1, no_damage = "absorbs HP" },
+  { spec = 2, no_damage = "more damage to stunned targets; this one never is", note = true },
+  { spec = 5, cooldown_add = -5, unchecked = "no cooldown" },
+]
+[[skills]]
+name = "piercing_strike"
+label = "Piercing Strike"
+level_of = "dark_crush"
+needs = { skill = "dark_crush", spec = 4 }
+steps = [{ land = "piercing_strike", after = "piercing_strike" }]
+[[skills]]
+name = "impactful_crush"
+label = "Impactful Crush"
+steps = [
+  { land = "impactful_crush", after = "impactful_crush" },
+  { give = "dark_crush", after = "self_buff", lasts = 2 },
+]
+unlocks = [
+  { spec = 1, no_damage = "hits several targets" },
+  { spec = 2, no_damage = "longer Stun" },
+  { spec = 3, no_damage = "castable while moving" },
+  { spec = 4, faster = 1.3, delays = ["impactful_crush"], unchecked = "+30% skill speed" },
+  { spec = 5, no_damage = "Stuns more often" },
+]
+[[skills]]
+name = "wave_blow"
+label = "Wave Blow"
+opened = true                 # on targets that cannot be stunned, such as dummies and bosses, only by chance
+steps = [{ launch = "wave_blow" }]
+unlocks = [
+  { spec = 2, no_damage = "range" },
+  { spec = 3, no_damage = "longer Knockdown" },
+  { spec = 4, no_damage = "the target does less damage" },
+  { spec = 5, cooldown_add = -5 },
+]
+[[skills]]
+name = "rushing_smash"
+label = "Rushing Smash"
+steps = [
+  { land = "rushing_smash", after = "rushing_smash" },
+]
+unlocks = [
+  { spec = 1, no_damage = "less resistance on the target" },
+  { spec = 2, not_built = "can be charged" },
+  { spec = 4, no_damage = "resets when an enemy dies" },
+]
+[[skills]]
+name = "heat_wave_blow"
+label = "Heat Wave Blow"
+opened = true
+steps = [{ land = "heat_wave_blow", after = "heat_wave_blow" }]
+unlocks = [
+  { spec = 1, no_damage = "may Stun the target" },
+  { spec = 2, no_damage = "Seals more often" },
+  { spec = 3, no_damage = "more damage to several targets" },
+  { spec = 5, no_damage = "resets on a block", note = true },
+]
+[[skills]]
+name = "power_of_the_storm"
+label = "Power of the Storm"
+stigma = true
+steps = [{ give = "power_of_the_storm", after = "self_buff" }]
+unlocks = [{ level = 5, cooldown_add = -30 }]
+[[skills]]
+name = "tempests_call"
+label = "Tempest's Call"
+stigma = true
+steps = [{ give = "tempests_call", after = "self_buff" }]
+[[skills]]
+name = "obliterate"
+label = "Obliterate"
+stigma = true
+steps = [{ launch = "obliterate" }]
+unlocks = [{ level = 10, faster = 1.2, delays = ["obliterate_first", "obliterate_step"], unchecked = "+20% skill speed" }]
+[[skills]]
+name = "fracturing_blow"
+label = "Fracturing Blow"
+stigma = true
+steps = [
+  { land = "fracturing_blow", after = "fracturing_blow" },
+  { give = "fracturing_blow", after = "fracturing_blow", lasts = 5 },
+]
+unlocks = [{ level = 5, cooldown_add = -15 }]
+[[skills]]
+name = "marchutans_wrath"
+label = "Marchutan's Wrath"
+stigma = true
+steps = [
+  { land = "marchutans_wrath", after = "marchutans_wrath" },
+  { give = "dark_crush", after = "self_buff", lasts = "dark_crush_long" },
+]
+unlocks = [{ level = 5, hit_times = 1.2 }]
+[[skills]]
+name = "ensnaring_mark"
+label = "Ensnaring Mark"
+stigma = true
+steps = [
+  { land = "ensnaring_mark", after = "ensnaring_mark" },
+  { give = "dark_crush", after = "self_buff", lasts = "dark_crush_long" },
+]
+[[skills]]
+name = "assault_shock"
+label = "Assault Shock"
+stigma = true
+fixed_cooldown = true
+steps = [
+  { land = "assault_shock", after = "assault_shock" },
+  { give = "assault_shock", after = "assault_shock", lasts = 5, level = 5, of = "assault_shock" },
+]
+# No damage, but they take casting time.
+[[skills]]
+name = "recuperation"
+label = "Recuperation"
+nothing = "heals"
+unlocks = [
+  { spec = 1, uses_add = 1 },
+  { spec = 2, no_damage = "removes debuffs" },
+  { spec = 3, no_damage = "heals longer" },
+  { spec = 4, no_damage = "heals more" },
+  { spec = 5, cooldown_add = -4 },
+]
+[[skills]]
+name = "healing_touch"
+label = "Healing Touch"
+stigma = true
+nothing = "heals"
+[[skills]]
+name = "focused_defense"
+label = "Focused Defense"
+stigma = true
+nothing = "blocks"
+[[skills]]
+name = "impeding_authority"
+label = "Impeding Authority"
+stigma = true
+nothing = "protects"
+[[skills]]
+name = "guardian_blessing"
+label = "Guardian Blessing"
+stigma = true
+steps = [{ give = "guardian_blessing", after = "self_buff" }]
+unlocks = [
+  { level = 5, no_damage = "Status Effect Resist" },
+  { level = 10, no_damage = "Crossguard" },
+  { level = 20, no_damage = "Incoming Heal" },
+]
+[[skills]]
+name = "barrier_spell"
+label = "Barrier Spell"
+stigma = true
+nothing = "protects"
+[[skills]]
+name = "undefeated_mantra"
+label = "Undefeated Mantra"
+stigma = true
+nothing = "a toggle; the stat screen has all of it while it is on"
+
+[[sources]]
+name = "onslaught"
+label = "Onslaught"
+element = "physical"
+kind = "own"
+skill = "onslaught"
+multi_hit = { points = 50, spec = 3, of = "onslaught" }
+[[sources]]
+name = "resonance_crush"
+label = "Resonance Crush"
+element = "physical"
+kind = "own"
+skill = "resonance_crush"
+volley = { first = "resonance_crush_first", every = "resonance_crush_step", hits = 5 }
+multi_hit = { points = 50, spec = 3, of = "onslaught" }
+[[sources]]
+name = "bolt_crush"
+label = "Bolt Crush"
+element = "physical"
+kind = "own"
+skill = "bolt_crush"
+multi_hit = { points = 50, spec = 3, of = "onslaught" }
+[[sources]]
+name = "storm_chain"
+label = "Storm Chain"
+element = "physical"
+kind = "own"
+skill = "storm_chain"
+multi_hit = { points = 50, spec = 3, of = "onslaught" }
+[[sources]]
+name = "incandescent_blow"
+label = "Incandescent Blow"
+element = "physical"
+kind = "own"
+skill = "incandescent_blow"
+always_multi_hit = { spec = 5, of = "incandescent_blow" }
+[[sources]]
+name = "bursting_blow"
+label = "Bursting Blow"
+element = "physical"
+kind = "own"
+skill = "bursting_blow"
+always_multi_hit = { spec = 5, of = "incandescent_blow" }
+[[sources]]
+name = "spinning_strike"
+label = "Spinning Strike"
+element = "physical"
+kind = "own"
+skill = "spinning_strike"
+always_crit = { spec = 5, of = "spinning_strike" }
+[[sources]]
+name = "dark_crush"
+label = "Dark Crush"
+element = "physical"
+kind = "own"
+skill = "dark_crush"
+[[sources]]
+name = "piercing_strike"
+label = "Piercing Strike"
+element = "physical"
+kind = "own"
+skill = "piercing_strike"
+[[sources]]
+name = "impactful_crush"
+label = "Impactful Crush"
+element = "physical"
+kind = "own"
+skill = "impactful_crush"
+[[sources]]
+name = "wave_blow"
+label = "Wave Blow"
+element = "physical"
+kind = "own"
+skill = "wave_blow"
+volley = { first = "wave_blow_first", every = "wave_blow_step", hits = 4 }
+always_multi_hit = { spec = 1, of = "wave_blow" }
+[[sources]]
+name = "rushing_smash"
+label = "Rushing Smash"
+element = "physical"
+kind = "own"
+skill = "rushing_smash"
+always_multi_hit = { spec = 5, of = "rushing_smash" }
+never_parried = { spec = 5, of = "rushing_smash" }
+[[sources]]
+name = "heat_wave_blow"
+label = "Heat Wave Blow"
+element = "physical"
+kind = "own"
+skill = "heat_wave_blow"
+always_multi_hit = { spec = 4, of = "heat_wave_blow" }
+never_parried = { spec = 4, of = "heat_wave_blow" }
+[[sources]]
+name = "obliterate"
+label = "Obliterate"
+element = "physical"
+kind = "own"
+skill = "obliterate"
+volley = { first = "obliterate_first", every = "obliterate_step", hits = 3 }
+always_crit = { level = 15, of = "obliterate" }
+[[sources]]
+name = "fracturing_blow"
+label = "Fracturing Blow"
+element = "physical"
+kind = "own"
+skill = "fracturing_blow"
+always_crit = { level = 15, of = "fracturing_blow" }
+[[sources]]
+name = "marchutans_wrath"
+label = "Marchutan's Wrath"
+element = "physical"
+kind = "own"
+skill = "marchutans_wrath"
+[[sources]]
+name = "ensnaring_mark"
+label = "Ensnaring Mark"
+element = "physical"
+kind = "own"
+skill = "ensnaring_mark"
+[[sources]]
+name = "assault_shock"
+label = "Assault Shock"
+element = "physical"
+kind = "own"
+skill = "assault_shock"
+[[sources]]
+name = "winds_promise"        # never Multi-Hits (LOG)
+label = "Wind's Promise"
+element = "physical"
+kind = "triggered"
+passive = "winds_promise"
+
+[[buffs]]
+name = "power_of_the_storm"
+label = "Power of the Storm"
+from = "power_of_the_storm"
+show = true
+[[buffs]]
+name = "tempests_call"
+label = "Tempest's Call"
+from = "tempests_call"
+show = true
+[[buffs]]
+name = "spinning_strike"
+label = "Spinning Strike"
+from = "spinning_strike"
+stacks = 2
+show = true
+[[buffs]]
+name = "earths_promise"
+label = "Earth's Promise"
+show = true
+[[buffs]]
+name = "dark_crush"
+label = "Dark Crush"
+[[buffs]]
+name = "fracturing_blow"
+label = "Fracturing Blow"
+from = "fracturing_blow"
+[[buffs]]
+name = "guardian_blessing"
+label = "Guardian Blessing"
+from = "guardian_blessing"
+[[buffs]]
+name = "assault_shock"
+label = "Assault Shock"
+from = "assault_shock"
+
+[[procs]]
+name = "winds_promise"
+level = 1
+of = "winds_promise"
+on_crit = true
+every = "winds_promise.interval"
+chance = "winds_promise.chance"
+then = [{ land = "winds_promise" }]
+[[procs]]
+name = "earths_promise"
+level = 1
+of = "earths_promise"
+every = 10
+then = [{ give = "earths_promise", lasts = 5 }]
+[[procs]]
+name = "open_wave_blow"
+every = "wave_blow.interval"
+chance = "wave_blow.chance"
+then = [{ open = "wave_blow", lasts = "wave_blow.duration" }]
+[[procs]]
+name = "rushing_smash"
+from = ["rushing_smash"]
+spec = 3
+of = "rushing_smash"
+chance = 0.5
+then = [{ open = "heat_wave_blow", lasts = 3 }]
+
+[[mods]]                      # half of it for the party, in the text
+for = "party"
+during = "power_of_the_storm"
+speed = 10
+cooldown_reduction = 10
+[[mods]]
+for = "party"
+during = "power_of_the_storm"
+attack = 10
+level = 20
+of = "power_of_the_storm"
+[[mods]]
+during = "power_of_the_storm"
+speed = 20
+[[mods]]
+during = "power_of_the_storm"
+cooldown_reduction = 20
+[[mods]]
+during = "power_of_the_storm"
+critical_hit = 200
+level = 15
+of = "power_of_the_storm"
+[[mods]]
+during = "power_of_the_storm"
+attack = 20
+level = 20
+of = "power_of_the_storm"
+[[mods]]
+during = "power_of_the_storm"
+accuracy = 200
+level = 10
+of = "power_of_the_storm"
+[[mods]]
+only = ["incandescent_blow", "bursting_blow"]
+accuracy = 200
+spec = 2
+of = "incandescent_blow"
+[[mods]]
+during = "tempests_call"
+attack = 10
+[[mods]]
+during = "tempests_call"
+accuracy = 100
+level = 5
+of = "tempests_call"
+[[mods]]
+during = "tempests_call"
+perfect = 10
+level = 10
+of = "tempests_call"
+[[mods]]
+during = "tempests_call"
+weapon = 10
+level = 15
+of = "tempests_call"
+[[mods]]
+during = "tempests_call"
+attack = 10
+level = 20
+of = "tempests_call"
+[[mods]]
+during = "spinning_strike"
+crit_damage = 15
+per_stack = true
+[[mods]]                      # less Damage Tolerance on the target, so it joins your damage boosts, like Chain of Torment
+for = "all"
+during = "earths_promise"
+boost = "earths_promise_boost"
+[[mods]]
+only = ["dark_crush", "piercing_strike"]
+critical_hit = 200
+spec = 3
+of = "dark_crush"
+[[mods]]
+for = "all"
+during = "fracturing_blow"
+defense = -30
+[[mods]]
+during = "assault_shock"
+attack = 20
+[[mods]]                      # x1.5 on Wind's Promise, never logged. The stat screen has its Critical Damage Boost once, so half of it comes on top
+during = "guardian_blessing"
+only = ["winds_promise"]
+hit_times = 1.5
+level = 15
+of = "guardian_blessing"
+[[mods]]
+during = "guardian_blessing"
+crit_damage = "half_of_winds_promise"
+level = 15
+of = "guardian_blessing"
+# A toggle for you and your party. Your stat screen has it at the level in [on_screen]. The party gets all of it (tooltip at level 20).
+[[mods]]
+for = "all"
+on_screen = true
+boost = "undefeated_mantra_boost"
+level = 1
+of = "undefeated_mantra"
+[[mods]]
+for = "all"
+on_screen = true
+critical_hit = 100
+level = 5
+of = "undefeated_mantra"
+[[mods]]
+for = "all"
+on_screen = true
+crit_damage = 5
+level = 10
+of = "undefeated_mantra"
+[[mods]]
+for = "all"
+on_screen = true
+perfect = 10
+level = 20
+of = "undefeated_mantra"

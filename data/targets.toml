@@ -1,0 +1,24 @@
+# Enemies, whoever attacks them. Use one with --target <name>; it replaces the [target] of a character file.
+# raw_defense: as in the game. A hit loses (raw_defense - your Penetration) / 10 before all boosts, split over the hits of a cast.
+# crit_resist: 100 points take 10% off your crit chance, so the 50% cap needs 500 more than this.
+# parry: the Accuracy (PvE Accuracy included) from which on nothing is parried. Every 100 less are 10% parried, never from behind.
+# The rest is points taken off your own stats. What is not listed was not seen or not measured.
+
+[ludra]
+label = "Eternal Ludra, hard mode"
+boss = true
+# 8 pulls of 2026-12-23, about 13,700 hits, all by one Sorcerer.
+raw_defense = 10600.0          # INFERRED: MEASURED 900 (880 to 920) off a cast, from somebody with 1600 Penetration
+damage_tolerance = 100.0       # MEASURED 70 to 110
+crit_damage_tolerance = 9.5    # MEASURED: crits do 1.585 times, not 1.677
+double_resist = 7.0            # MEASURED: Double 24% instead of 31%
+crit_resist = 1250.0           # players need 1,700 to 1,850 for the cap. MEASURED: 1,785 is capped or within 3% of it
+parry = 1260.0                 # MEASURED: at most this. 5,709 hits from the front with 1,260 Accuracy, none parried. Players ask for 1,350 to be safe
+note = "measured by one player; totals came out about 15% too high, because the rest of its reduction and party buffs are not known"
+
+[ludra_normal]
+label = "Eternal Ludra, normal mode"
+boss = true
+crit_resist = 1000.0           # players aim for 1,500
+parry = 1200.0                 # what players ask for. One of them saw 1% parried with 860, so it may be much less
+note = "only crit resist and parry are known, from players; her defense and tolerances are not, so damage is too high"

@@ -1,0 +1,153 @@
+name: Fixed list
+# For the tests: a fixed list of casts instead of rules, written by tools/search.py write.
+
+opener:
+delayed_explosion       #  0.00  Delayed Explosion
+fire_wall               #  0.58  Fire Wall
+cold_storm              #  1.27  Cold Storm
+hellfire                #  2.57  Hellfire
+element_enhancement     #  2.91  Element Enhancement
+winters_shackles        #  3.12  Winter's Shackles
+bittercold_wind         #  3.36  Bittercold Wind
+blaze                   #  3.62  Blaze
+firestorm               #  3.86  Firestorm
+wish                    #  4.23  Wish of Concentration
+blaze                   #  4.44  Blaze
+firestorm               #  4.66  Firestorm
+winters_illusion        #  5.01  Winter's Illusion
+flame_arrow             #  5.36  Flame Arrow
+flame_arrow             #  5.71  Burst
+flame_arrow             #  6.10  Pyroclasm
+delayed_explosion       #  6.44  Delayed Explosion
+hellfire                #  7.69  Hellfire (Overheated)
+blaze                   #  8.13  Blaze
+flame_arrow             #  8.48  Flame Arrow
+firestorm               #  8.67  Firestorm
+flame_arrow             #  9.11  Burst
+bittercold_wind         #  9.51  Bittercold Wind
+flame_arrow             # 10.06  Pyroclasm
+blaze                   # 10.51  Blaze
+flame_arrow             # 10.86  Flame Arrow
+flame_arrow             # 11.21  Burst
+flame_arrow             # 11.61  Pyroclasm
+blaze                   # 12.06  Blaze
+flame_arrow             # 12.41  Flame Arrow
+firestorm               # 12.67  Firestorm
+flame_arrow             # 13.12  Burst
+flame_arrow             # 13.51  Pyroclasm
+blaze                   # 13.96  Blaze
+flame_arrow             # 14.31  Flame Arrow
+flame_arrow             # 14.66  Burst
+flame_arrow             # 15.06  Pyroclasm
+hellfire                # 16.04  Hellfire
+blaze                   # 16.48  Blaze
+firestorm               # 16.70  Firestorm
+flame_arrow             # 17.14  Flame Arrow
+winters_shackles        # 17.37  Winter's Shackles
+winters_illusion        # 17.77  Winter's Illusion
+flame_arrow             # 18.12  Burst
+flame_arrow             # 18.52  Pyroclasm
+blaze                   # 18.97  Blaze
+flame_arrow             # 19.32  Flame Arrow
+flame_arrow             # 19.67  Burst
+flame_arrow             # 20.07  Pyroclasm
+blaze                   # 20.52  Blaze
+wish                    # 20.74  Wish of Concentration
+delayed_explosion       # 21.18  Delayed Explosion
+hellfire                # 22.42  Hellfire (Overheated)
+bittercold_wind         # 22.86  Bittercold Wind
+blaze                   # 23.11  Blaze
+firestorm               # 23.33  Firestorm
+flame_arrow             # 23.78  Flame Arrow
+flame_arrow             # 24.12  Burst
+flame_arrow             # 24.52  Pyroclasm
+blaze                   # 24.97  Blaze
+flame_arrow             # 25.32  Flame Arrow
+flame_arrow             # 25.67  Burst
+flame_arrow             # 26.07  Pyroclasm
+blaze                   # 26.52  Blaze
+flame_arrow             # 26.87  Flame Arrow
+flame_arrow             # 27.21  Burst
+firestorm               # 27.36  Firestorm
+flame_arrow             # 27.81  Pyroclasm
+blaze                   # 28.26  Blaze
+flame_arrow             # 28.61  Flame Arrow
+flame_arrow             # 28.96  Burst
+fire_wall               # 29.11  Fire Wall
+flame_arrow             # 29.76  Pyroclasm
+hellfire                # 30.74  Hellfire
+blaze                   # 31.18  Blaze
+firestorm               # 31.40  Firestorm
+element_enhancement     # 31.75  Element Enhancement
+cold_storm              # 31.95  Cold Storm
+winters_shackles        # 32.52  Winter's Shackles
+winters_illusion        # 32.92  Winter's Illusion
+flame_arrow             # 33.27  Flame Arrow
+flame_arrow             # 33.61  Burst
+flame_arrow             # 34.01  Pyroclasm
+blaze                   # 34.46  Blaze
+flame_arrow             # 34.81  Flame Arrow
+flame_arrow             # 35.16  Burst
+firestorm               # 35.40  Firestorm
+flame_arrow             # 35.84  Pyroclasm
+hellfire                # 36.82  Hellfire (Overheated)
+blaze                   # 37.26  Blaze
+delayed_explosion       # 37.48  Delayed Explosion
+flame_arrow             # 38.13  Flame Arrow
+wish                    # 38.33  Wish of Concentration
+bittercold_wind         # 38.53  Bittercold Wind
+blaze                   # 38.78  Blaze
+firestorm               # 39.00  Firestorm
+flame_arrow             # 39.45  Burst
+flame_arrow             # 39.85  Pyroclasm
+blaze                   # 40.30  Blaze
+flame_arrow             # 40.65  Flame Arrow
+flame_arrow             # 41.00  Burst
+flame_arrow             # 41.39  Pyroclasm
+hellfire                # 42.37  Hellfire
+blaze                   # 42.81  Blaze
+firestorm               # 43.03  Firestorm
+flame_arrow             # 43.48  Flame Arrow
+flame_arrow             # 43.83  Burst
+flame_arrow             # 44.22  Pyroclasm
+blaze                   # 44.67  Blaze
+flame_arrow             # 45.02  Flame Arrow
+flame_arrow             # 45.37  Burst
+flame_arrow             # 45.77  Pyroclasm
+blaze                   # 46.22  Blaze
+flame_arrow             # 46.57  Flame Arrow
+winters_shackles        # 46.77  Winter's Shackles
+firestorm               # 47.04  Firestorm
+delayed_explosion       # 47.39  Delayed Explosion
+hellfire                # 48.63  Hellfire (Overheated)
+winters_illusion        # 49.07  Winter's Illusion
+flame_arrow             # 49.42  Burst
+flame_arrow             # 49.82  Pyroclasm
+blaze                   # 50.27  Blaze
+flame_arrow             # 50.62  Flame Arrow
+flame_arrow             # 50.97  Burst
+firestorm               # 51.12  Firestorm
+flame_arrow             # 51.56  Pyroclasm
+blaze                   # 52.01  Blaze
+flame_arrow             # 52.36  Flame Arrow
+flame_arrow             # 52.71  Burst
+flame_arrow             # 53.11  Pyroclasm
+blaze                   # 53.56  Blaze
+wish                    # 53.78  Wish of Concentration
+hellfire                # 54.75  Hellfire
+bittercold_wind         # 55.19  Bittercold Wind
+blaze                   # 55.44  Blaze
+firestorm               # 55.66  Firestorm
+flame_arrow             # 56.11  Flame Arrow
+flame_arrow             # 56.45  Burst
+flame_arrow             # 56.85  Pyroclasm
+blaze                   # 57.30  Blaze
+fire_wall               # 57.61  Fire Wall
+flame_arrow             # 58.26  Flame Arrow
+flame_arrow             # 58.61  Burst
+flame_arrow             # 59.00  Pyroclasm
+blaze                   # 59.45  Blaze
+firestorm               # 59.67  Firestorm
+
+priority:
+flame_arrow_chain

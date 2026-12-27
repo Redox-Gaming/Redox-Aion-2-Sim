@@ -1,0 +1,198 @@
+# Seconds from one cast to the next at 175.33% combat speed, by previous skill.
+# Medians of about 7,000 casts on 2026-12-21 and 22. Faster or slower speed scales them.
+# default = any other skill, chain = the next Flame Arrow chain step.
+# "guess" marks rows with few or no casts behind them.
+reference_speed = 175.33
+jitter = 0.05                # random spread of each gap, as a share of it
+
+[gap.flame_arrow]
+ice_chain = 0.085
+cold_wave = 0.085
+default = 0.15
+winters_illusion = 0.10
+chain = 0.346
+wish = 0.20
+delayed_explosion = 0.24
+hellfire = 0.19              # sooner is possible, but then the charge cancels this hit (LOG)
+element_enhancement = 0.25
+[gap.burst]
+ice_chain = 0.085
+cold_wave = 0.085
+default = 0.15
+winters_illusion = 0.10
+chain = 0.398
+bittercold_wind = 0.20
+delayed_explosion = 0.27
+hellfire = 0.14              # sooner is possible, but then the charge cancels this hit (LOG)
+[gap.pyroclasm]
+ice_chain = 0.085
+cold_wave = 0.085
+default = 0.18
+winters_illusion = 0.10
+chain = 0.60
+blaze = 0.45
+delayed_explosion = 0.34
+hellfire = 0.32              # sooner is possible, but then the charge cancels this hit (LOG)
+wish = 0.25
+element_enhancement = 0.28
+[gap.blaze]
+bittercold_wind = 0.2
+ice_chain = 0.215
+cold_wave = 0.215
+default = 0.22
+chain = 0.35
+[gap.firestorm]
+ice_chain = 0.345
+cold_wave = 0.345
+default = 0.35
+chain = 0.448
+[gap.bittercold_wind]
+winters_illusion = 0.235
+firestorm = 0.24
+delayed_explosion = 0.225
+default = 0.25
+chain = 0.55
+hellfire = 0.38
+[gap.winters_shackles]
+default = 0.22
+winters_illusion = 0.40      # guess; never cast sooner than 0.37 s after
+chain = 0.355
+hellfire = 0.31
+[gap.delayed_explosion]
+winters_shackles = 0.555
+default = 0.55
+chain = 0.65
+hellfire = 0.585
+[gap.fire_wall]
+blaze = 0.347
+default = 0.42
+chain = 0.65
+cold_storm = 0.647
+hellfire = 0.55              # 1 cast
+[gap.cold_storm]
+delayed_explosion = 0.557
+fire_wall = 0.555
+default = 0.57
+chain = 0.90
+[gap.wish]
+blaze = 0.2
+default = 0.2
+chain = 0.42
+delayed_explosion = 0.44
+hellfire = 0.31
+[gap.element_enhancement]
+default = 0.20
+chain = 0.25
+[gap.glacial_smite]          # guess for most followers, 12 casts
+default = 0.44
+chain = 0.61
+[gap.hellfire]               # from the release
+wish = 0.3
+firestorm = 0.3
+default = 0.44
+chain = 0.55
+steel_barrier = 0.39
+element_enhancement = 0.32
+fire_wall = 0.35
+[gap.divine_burst]           # GUESS: Glacial Smite with its own 20% skill speed. Never logged
+default = 0.37
+chain = 0.51
+[gap.steel_barrier]
+default = 0.29
+chain = 0.55
+[gap.arctic_armor]            # GUESSED: like Steel Barrier, never logged
+default = 0.29
+chain = 0.55
+[gap.frost_burst]            # 15 casts; default from 11
+default = 0.30
+frost = 0.39
+chain = 0.39
+[gap.frost]                  # 4 casts to Frost Burst; the chain step is a guess
+default = 0.38
+chain = 0.48
+
+[gap.winters_illusion]       # 14 casts
+hellfire = 0.21
+default = 0.2
+chain = 0.35
+[gap.ice_chain]              # without its 20% skill speed; 48 casts, half of them with it
+hellfire = 0.645             # 0.57 s with specialisation 2 (LOG)
+default = 0.54
+chain = 0.722
+[gap.cold_wave]              # the same
+blaze = 0.235
+fire_wall = 0.18
+default = 0.18
+chain = 0.474
+[gap.assault_bombardment]    # Fastest of 5 casts. The only row in real seconds: its cast shows 100% speed in the log
+default = 0.66
+delayed_explosion = 0.512
+chain = 0.66
+
+# Seconds from the cast to what it does, at reference_speed and standing at range.
+[delay]
+flame_arrow = 0.50
+burst = 0.45
+pyroclasm = 0.34
+blaze = 0.10
+blaze_delayed = 3.18
+firestorm_first = 0.54
+firestorm_step = 0.025
+hellfire_first = 0.19
+hellfire_second = 0.25
+bittercold_first = 0.51
+bittercold_step = 0.0474
+fire_wall_first = 0.61
+fire_wall_step = 0.35
+cold_storm = 0.88
+cold_storm_debuff = 0.97
+delayed_debuff = 0.30
+delayed_debuff_end = 4.34
+delayed_explosion = 4.41
+winters_shackles = 0.24
+winters_illusion = 0.23
+ice_chain = 0.54             # without its 20% skill speed: 0.633 s at 150.3% speed (24 casts), 0.433 with it at 175.33% (248)
+cold_wave = 0.21             # the same: 0.242 s (22 casts), 0.185 with it (244)
+assault_bombardment = 0.48
+assault_buff = 0.38
+glacial_smite = 0.34
+divine_burst = 0.28          # guess
+frost_burst = 0.23
+frost = 0.15
+self_buff = 0.05
+fragments = 0.31
+pyroclasm_boost = 0.40
+overheated = 0.29
+
+# How much of each delay above is casting, in seconds at reference_speed. Your speed at the press scales this
+# part; the rest, such as the flight, is the same at any speed. Not listed = all of it is fixed, notably Hellfire
+# after the release, the steps between hits, Assault Bombardment and buffs on yourself.
+# From the logs of 2026-12-21 and 22. Nothing below 146% speed was ever logged: slower than that is extrapolated.
+[cast_part]
+flame_arrow = 0.27
+burst = 0.24
+pyroclasm = 0.20             # assumed
+pyroclasm_boost = 0.20       # follows the hit, so assumed too
+blaze = 0.10
+blaze_delayed = 0.10         # the cast in it
+firestorm_first = 0.30
+bittercold_first = 0.34
+fire_wall_first = 0.57       # also its debuff
+cold_storm = 0.52
+cold_storm_debuff = 0.60
+delayed_debuff = 0.28
+delayed_debuff_end = 0.28    # the cast in it
+delayed_explosion = 0.28     # the cast in it
+winters_shackles = 0.22
+fragments = 0.20
+winters_illusion = 0.20      # assumed
+ice_chain = 0.54             # all of it
+glacial_smite = 0.30         # assumed
+divine_burst = 0.24          # guess
+
+# The flight in each delay above, in seconds: standing next to the target (--close) removes it. Measured at 175.33%
+# speed from pulls at range and next to the dummy. Firestorm's is for every fireball.
+[flight]
+flame_arrow = 0.22
+burst = 0.20
+firestorm_first = 0.24

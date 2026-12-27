@@ -1,0 +1,26 @@
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+element_enhancement
+hellfire_1
+wish
+fire_wall
+priority:
+assault_bombardment if overheated.up
+hellfire if overheated.up
+hellfire_2 if not overheated.up
+element_enhancement
+cold_storm
+fire_wall
+winters_illusion
+winters_shackles
+wish
+frost_burst
+frost
+bittercold_wind
+glacial_smite
+firestorm
+blaze
+ice_chain if pyroclasm.last or ice_chain.last
+flame_arrow_chain

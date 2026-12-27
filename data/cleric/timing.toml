@@ -1,0 +1,130 @@
+# Seconds from one cast to the next at 130% combat speed, by previous skill. Meaning of the words: data/sorcerer/timing.toml.
+# LOG: 550 casts in three boss fights of 2026-12-21, by hand, at 124.9 and 134.9% speed. The lower quarter of each pair, so a bit slower
+# than the fastest hands. Marked DUMMY: measured there, holding the buttons. "guess" = no such pair was seen.
+reference_speed = 130.0
+jitter = 0.05
+
+# The two attack chains: DUMMY, 2026-12-26, medians of 396 casts at 124.9% speed.
+[gap.earths_retribution]
+default = 0.096
+chain = 0.527
+[gap.thunder_and_lightning]
+default = 0.096
+chain = 0.479
+discharge = 0.479
+[gap.discharge]
+default = 0.096
+chain = 0.77
+[gap.judgment_thunder]
+default = 0.44
+chain = 0.575
+discharge = 0.57
+bolt = 0.375                 # to the start of the charge
+condemnation = 0.50          # guess
+radiant_recovery = 0.20
+healing_light = 0.125
+[gap.divine_punishment]
+default = 0.48
+chain = 0.67
+discharge = 0.662
+bolt = 0.46
+condemnation = 0.50
+earth_punishment = 0.517
+radiant_recovery = 0.167
+healing_light = 0.144
+[gap.bolt]                   # from the release. DUMMY
+default = 0.53
+chain = 0.54
+[gap.chain_of_torment]       # DUMMY
+default = 0.39
+condemnation = 0.43
+chain = 0.615
+discharge = 0.63
+[gap.debilitating_mark]      # DUMMY
+default = 0.425
+chain_of_torment = 0.35
+chain = 0.59
+discharge = 0.60             # guess, like the chain
+[gap.condemnation]           # DUMMY
+default = 0.35
+condemnation = 0.48          # at least: with specialisation 5 and both buttons held a left click step always came first, after this long (45 casts)
+debilitating_mark = 0.29
+bolt = 0.205
+chain = 0.48
+discharge = 0.48             # guess, like the chain
+[gap.divine_aura]
+default = 0.155
+condemnation = 0.13
+[gap.prayer_of_amplification]
+default = 0.42
+[gap.earth_punishment]       # DUMMY
+default = 0.64
+chain = 0.765
+discharge = 0.765            # guess, like the chain
+[gap.noble_aura]
+default = 0.23
+[gap.power_burst]            # DUMMY, 3 casts, without its own 20% skill speed
+default = 0.55
+chain = 0.563
+[gap.voice_of_doom]          # guess
+default = 0.50
+[gap.root]                   # guess
+default = 0.50
+[gap.assault_mark]           # guess
+default = 0.50
+[gap.healing_light]
+default = 0.337
+healing_light = 0.63
+[gap.radiant_recovery]
+default = 0.33
+[gap.light_of_regeneration]
+default = 0.28
+[gap.yustiels_power]
+default = 0.27
+[gap.absolution]             # guess
+default = 0.35
+[gap.benevolence]            # guess
+default = 0.35
+[gap.salvation]              # 1 cast
+default = 0.24
+[gap.light_of_protection]    # guess
+default = 0.30
+
+# Seconds from the cast to what it does, at reference_speed. Medians of the same casts, at whatever range they were.
+[delay]
+# The first three: DUMMY, at range. [flight] is what they take longer there than in the boss fights.
+earths_retribution = 0.80
+thunder_and_lightning = 0.65
+discharge = 0.40
+judgment_thunder = 0.413
+divine_punishment = 0.472
+bolt = 0.236
+chain_of_torment = 0.352
+debilitating_mark = 0.598
+condemnation = 0.305
+earth_punishment = 0.474
+earths_blessing = 0.56
+divine_aura_first = 0.65
+divine_aura_step = 0.90      # INFERRED: 0.60 logged with specialisation 3, which makes it 1.5 times as fast
+power_burst = 0.357          # 1 cast
+voice_of_doom = 0.36         # guess
+root = 0.36                  # guess
+assault_mark = 0.36          # guess
+self_buff = 0.05
+
+# How much of each delay is casting. From the two speeds; the rest did not change with speed.
+[cast_part]
+earths_retribution = 0.10
+thunder_and_lightning = 0.10
+discharge = 0.15
+judgment_thunder = 0.40
+divine_punishment = 0.45
+bolt = 0.23
+condemnation = 0.30
+earth_punishment = 0.45
+
+# Standing next to the target (--close) removes this part.
+[flight]
+earths_retribution = 0.39
+thunder_and_lightning = 0.24
+discharge = 0.24

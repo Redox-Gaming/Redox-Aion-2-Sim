@@ -1,0 +1,11 @@
+priority:
+wish
+hellfire
+winters_shackles
+element_enhancement
+bittercold_wind
+fire_wall
+cold_storm
+firestorm
+ice_chain
+flame_arrow_chain if mp < 100

@@ -1,0 +1,25 @@
+name: Cleric
+class: cleric
+# Made for holding left and right click: left click is Earth's Retribution, right click the game's Macro with two lines of one slot each.
+#   Line 1, stacked, first at the bottom: Prayer of Amplification, Chain of Torment, Earth Punishment, Divine Aura
+#   Line 2, stacked, first at the bottom: Condemnation, Debilitating Mark, Light of Regeneration, Judgment Thunder
+# By hand: Noble Aura every 5 minutes, and Bolt held to full charge while Condemnation is dark.
+
+priority:
+noble_aura by hand if not noble_aura.up
+# ---- macro, line 1 ----
+prayer_of_amplification
+chain_of_torment
+earth_punishment
+divine_aura
+# ---- by hand ----
+bolt by hand if not condemnation.ready
+# ---- macro, line 2; Judgment Thunder last, as it is always ready ----
+# While Condemnation can be cast this slot shows nothing else. Without its cooldown (specialisation 5) it takes turns with left click.
+condemnation if not condemnation.last
+debilitating_mark if not condemnation.ready
+light_of_regeneration if not condemnation.ready   # a 30 s heal that is back in 30 s or less, so it is always up. Costs about 1% damage
+judgment_thunder if not (condemnation.ready or judgment_thunder.last or divine_punishment.last)
+# ---- left click ----
+discharge
+retribution_chain

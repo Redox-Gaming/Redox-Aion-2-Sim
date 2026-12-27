@@ -1,0 +1,34 @@
+name: Main rotation
+class: sorcerer
+# Found with tools/search.py, with the numbers after the 2026-12-23 patch, then cut down to what matters.
+# Made for one build. How it compares for yours, only a run with your own character tells.
+
+requires:            # besides what it casts
+firestorm spec 4     # Firestorm shortens Hellfire's cooldown
+wish spec 5          # Wish shortens every cooldown
+
+opener:
+hellfire
+firestorm
+cold_storm
+fire_wall
+
+priority:
+# ---- macro, top half ----
+element_enhancement
+winters_shackles
+bittercold_wind
+# ---- whenever they are ready: both can go in the macro, in this order ----
+delayed_explosion
+wish
+# By hand, because it has to be charged. Second Hellfire: as soon as it is back while Overheated is up.
+hellfire by hand if overheated.remains > 0.8
+# First Hellfire: only when a reset is close.
+hellfire by hand if not overheated.up and (firestorm.cooldown < 1 or wish.cooldown < 10)
+# ---- macro, bottom half: Firestorm now goes before Blaze ----
+firestorm
+# By hand, as a unit, right after a Firestorm.
+cold_storm by hand if firestorm.cooldown > 1.2
+fire_wall by hand if firestorm.cooldown > 1.2
+blaze
+flame_arrow_chain

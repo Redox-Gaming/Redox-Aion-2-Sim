@@ -1,0 +1,32 @@
+name = "Example Warden"
+class = "warden"
+[stats]
+critical_hit = 1200.0
+crit_damage_boost = 20.0
+double = 20.0
+perfect = 20.0
+multi_hit = 15.0
+cooldown_reduction = 10.0
+combat_speed = 40.0
+attack = 4000.0
+gear_attack = 2500.0
+attack_increase = 25.0
+pve_attack = 250.0
+front_attack = 20.0
+weapon_damage_boost = 20.0
+power_shard_damage_boost = 100.0
+damage_boost = 30.0
+pve_damage_boost = 50.0
+max_mp = 4000.0
+mp_regen = 150.0
+mp_cost_reduction = 10.0
+[levels]
+slash = 20                       # also Backhand
+crusher = 20
+thorns = 10
+[stigmas]
+war_cry = 20
+shield_wall = 10
+[specs]
+slash = [1, 4, 5]
+crusher = [1, 5]

@@ -1,0 +1,20 @@
+# Rules of the game that are the same for every class and every character. MEASURED, FITTED and INFERRED say how sure each is;
+# nearly all of it was measured on one Sorcerer.
+
+crit_cap = 50.0
+crit_base = 1.5
+summon_crit_base = 1.2
+double_multiplier = 2.0
+perfect_multiplier = 1.057   # MEASURED 1.0565. Equals 1.05 on the top damage roll (4408 / 4378.5)
+multi_hit_hidden = 20.0      # MEASURED 19 to 20 points above the stat screen. Cause unknown
+multi_hit_each = 1.05        # each extra hit multiplies by this: 5, 10.3, 15.8, 21.6%. MEASURED 5.3, 10.6, 15.9, 21.3
+multi_hit_again = 0.75       # chance of one more extra hit, up to 4. MEASURED 0.74, 0.73, 0.74 (6,618 hits)
+snapshot_delay = 0.2         # when summons and projectiles read your buffs
+battle_enhance_boost = 10.0  # points of damage boost, tooltip; fits the log
+benediction_mp = 200.0
+power_shard = 10.0           # % when a character file only says true; tooltip. Your Power Shard Damage Boost adds 1 per 100. MEASURED: direct hits only
+target_defense_attack = 175.0 # FITTED on the dummy: Attack lost to its defense. The only fitted damage number, worth 2%
+roasted_fogus_attack = 25.0  # tooltip; about +0.4%, never measured
+holiday_blessing_attack = 25.0 # the same
+dummy_hp = 26599.0           # the training dummy: drops to 1 HP, then refills
+dummy_refill_every = 0.5     # MEASURED: seconds between the moments an empty dummy refills

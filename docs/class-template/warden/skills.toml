@@ -1,0 +1,31 @@
+# The numbers of the made-up class. In a real one, say here where they come from, and mark single ones
+# MEASURED (in game), INFERRED (our reading) or guess.
+# One cast does ratio (in %) x Attack + the number of its level.
+
+[buffs]                          # numbers with names, for class.toml
+war_cry_attack = 10.0            # % Attack
+
+[skills.slash]
+ratio = 80.0
+levels = [100, 149, 197, 246, 295, 344, 392, 441, 490, 538, 587, 636, 685, 733, 782, 831, 879, 928, 977, 1026, 1074, 1123, 1172, 1221, 1269, 1318, 1367, 1415, 1464, 1513, 1562, 1610, 1659, 1708, 1756, 1805, 1854, 1903, 1951, 2000]
+mp = -100                        # below 0: gives MP
+[skills.backhand]
+ratio = 90.0
+levels = [110, 164, 217, 271, 324, 378, 432, 485, 539, 592, 646, 699, 753, 807, 860, 914, 967, 1021, 1075, 1128, 1182, 1235, 1289, 1343, 1396, 1450, 1503, 1557, 1611, 1664, 1718, 1771, 1825, 1878, 1932, 1986, 2039, 2093, 2146, 2200]
+mp = -100
+[skills.crusher]
+ratio = 400.0
+levels = [500, 718, 936, 1154, 1372, 1590, 1808, 2026, 2244, 2462, 2679, 2897, 3115, 3333, 3551, 3769, 3987, 4205, 4423, 4641, 4859, 5077, 5295, 5513, 5731, 5949, 6167, 6385, 6603, 6821, 7038, 7256, 7474, 7692, 7910, 8128, 8346, 8564, 8782, 9000]
+cooldown = 20.0
+mp = 200
+[skills.war_cry]                 # stigmas have 25 levels, everything else 40
+duration = [10, 10, 11, 11, 12, 12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 18, 18, 19, 19, 20, 20]
+cooldown = 60.0
+[skills.shield_wall]
+cooldown = 60.0
+
+[procs.thorns]                   # a passive with damage of its own
+ratio = 50.0
+levels = [100, 149, 197, 246, 295, 344, 392, 441, 490, 538, 587, 636, 685, 733, 782, 831, 879, 928, 977, 1026, 1074, 1123, 1172, 1221, 1269, 1318, 1367, 1415, 1464, 1513, 1562, 1610, 1659, 1708, 1756, 1805, 1854, 1903, 1951, 2000]
+interval = 1.0                   # at most once in so many seconds
+chance = 0.5

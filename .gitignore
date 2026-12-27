@@ -1,0 +1,20 @@
+target/
+__pycache__/
+
+# Your own files stay on your PC: characters without example_ in front, and rotations outside the class folders.
+/characters/*
+!/characters/example_*.toml
+/rotations/*
+!/rotations/*/
+/rotations/starts/
+
+# Only these tools and examples belong to the project.
+/tools/*
+!/tools/search.py
+!/tools/golden.py
+/examples/*
+!/examples/exact.rs
+
+/notes/
+/rotation-guide/
+/data/before_*/

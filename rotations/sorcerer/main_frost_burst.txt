@@ -1,0 +1,35 @@
+name: Main rotation, Frost Burst
+class: sorcerer
+# main.txt with Frost Burst pressed right after Pyroclasm. Only worth it with quick hands.
+
+requires:            # besides what it casts
+firestorm spec 4     # Firestorm shortens Hellfire's cooldown
+wish spec 5          # Wish shortens every cooldown
+
+opener:
+hellfire
+firestorm
+cold_storm
+fire_wall
+
+priority:
+# ---- macro, top half ----
+element_enhancement
+winters_shackles
+bittercold_wind
+# ---- whenever they are ready: both can go in the macro, in this order ----
+delayed_explosion
+# Only straight after Pyroclasm, and only if it is lit. Pays if it comes out within about 0.3 s of Pyroclasm.
+frost_burst by hand if pyroclasm.last
+wish
+# By hand, because it has to be charged. Second Hellfire: as soon as it is back while Overheated is up.
+hellfire by hand if overheated.remains > 0.8
+# First Hellfire: only when a reset is close.
+hellfire by hand if not overheated.up and (firestorm.cooldown < 1 or wish.cooldown < 10)
+# ---- macro, bottom half: Firestorm now goes before Blaze ----
+firestorm
+# By hand, as a unit, right after a Firestorm.
+cold_storm by hand if firestorm.cooldown > 1.2
+fire_wall by hand if firestorm.cooldown > 1.2
+blaze
+flame_arrow_chain

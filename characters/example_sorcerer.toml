@@ -1,0 +1,88 @@
+# A made-up character that shows the format. Copy this file, rename it and fill in your own numbers.
+# Your copy stays out of Git: only files named example_* are part of the project.
+name = "Example Sorcerer"
+class = "sorcerer"
+
+# From the stat screen, without buffs or scrolls.
+[stats]
+critical_hit = 1500.0
+crit_damage_boost = 15.0     # %
+double = 25.0                # %
+perfect = 20.0               # %
+multi_hit = 20.0             # %
+cooldown_reduction = 15.0    # %
+combat_speed = 45.0          # %
+attack = 5000.0
+gear_attack = 3000.0         # every Attack line on your gear, manastones included
+min_attack = 900.0           # optional, both or neither: the range of your rolls, for Perfects. See docs/CHARACTERS.md
+max_attack = 1000.0
+attack_increase = 35.0       # %, from Destruction, Might and gear together
+pve_attack = 300.0
+front_attack = 30.0
+weapon_damage_boost = 30.0   # %
+power_shard_damage_boost = 100.0
+damage_boost = 40.0          # %, the general one
+pve_damage_boost = 60.0      # %
+max_mp = 4500.0
+mp_regen = 150.0             # in combat
+mp_cost_reduction = 10.0     # %
+boss_attack = 100.0          # these two count only against a boss
+boss_damage_boost = 5.0      # %
+penetration = 1500.0
+back_attack = 20.0
+back_damage_boost = 0.0      # %
+front_critical_hit = 0.0
+back_critical_hit = 100.0
+
+[consumables]
+combat_speed_scroll = 10.0   # points: 0, 10 or 15 (Superior Courage)
+battle_enhance_scroll = true   # +10% damage boost, worth 4 to 4.5%
+power_shard = 10               # %: 0, 5 or 10. +10% gear Attack on direct hits, about +8% damage
+benediction_scroll = false     # +200 max MP
+roasted_fogus = false          # +25 attack, about 0.4%
+holiday_blessing = false       # +25 PvE attack, about 0.4%
+
+# Skill and passive levels as the game shows them, bonuses included, 1 to 40. 0 = not learned.
+[levels]
+flame_arrow = 20               # also Burst and Pyroclasm
+firestorm = 20
+bittercold_wind = 20
+blaze = 20
+winters_shackles = 20          # also Winter's Illusion
+wish = 20
+hellfire = 20
+frost = 20
+frost_burst = 20
+ice_chain = 20                 # also Cold Wave
+# Passives. The stats above already include them; their levels set what they do in a fight.
+fire_mark = 10
+cold_snap = 10
+robe_of_flame = 10
+grace = 10                     # Grace of Enhancement
+vitality = 10                  # Vitality Evaporation
+absorb_essence = 10
+robe_of_earth = 10
+
+# Up to 6, with their level, 1 to 25. Known: element_enhancement, cold_storm, fire_wall, delayed_explosion, glacial_smite,
+# assault_bombardment, steel_barrier, arctic_armor. Any others do not matter; count them with other = 1.
+[stigmas]
+element_enhancement = 20
+cold_storm = 20
+fire_wall = 20
+delayed_explosion = 20
+steel_barrier = 20
+arctic_armor = 20
+
+# Specialisations (1 to 5) per skill, numbered as in the game. 1, 2 and 3 open at skill level 8, 4 at 12, 5 at 16.
+# Level 8 has room for one, level 12 for two and level 20 for three.
+[specs]
+flame_arrow = [3, 4, 5]        # also Burst and Pyroclasm
+firestorm = [4, 5]
+bittercold_wind = [1, 2, 4]
+blaze = [3, 5]
+winters_shackles = [1, 3, 5]   # 4 adds the skill winters_illusion
+wish = [2, 4, 5]
+hellfire = [1, 3, 5]           # mobile. 4 instead of 3 always Multi-Hits, but you stand still
+frost = [3]
+frost_burst = [1]
+ice_chain = [2]

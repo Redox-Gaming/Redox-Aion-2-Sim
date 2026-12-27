@@ -1,0 +1,33 @@
+name: Hellfire on cooldown
+class: sorcerer
+# Reads top to bottom before every cast and uses the first line that is ready and allowed.
+# Lines under "opener:" run once, in order. docs/ROTATIONS.md lists the words for conditions.
+# Simple to play. It differs from main.txt in more than Hellfire: Blaze goes before Firestorm,
+# Delayed Explosion waits for Hellfire, and Steel Barrier is cast whenever it is ready.
+
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+element_enhancement
+delayed_explosion
+hellfire
+fire_wall
+cold_storm
+
+priority:
+# ---- by hand ----
+delayed_explosion by hand if hellfire.cooldown < 1
+hellfire by hand
+fire_wall by hand
+cold_storm by hand
+# ---- macro, and left click for the last line ----
+element_enhancement
+winters_shackles
+winters_illusion
+bittercold_wind
+wish
+blaze
+firestorm
+steel_barrier
+flame_arrow_chain

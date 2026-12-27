@@ -1,0 +1,705 @@
+# What the Sorcerer consists of. Its numbers are in skills.toml and timing.toml next to this file.
+# The order of the lists is the order in which things are printed, and must stay the one in src/classes/sorcerer.rs.
+
+name = "sorcerer"
+label = "Sorcerer"
+
+# They have a level and work by themselves.
+passives = ["fire_mark", "cold_snap", "robe_of_flame", "grace", "vitality", "absorb_essence", "robe_of_earth"]
+
+# Skills that follow each other on one button. The main one fills every gap; rotations ask for its next step with `chain`.
+[[chains]]
+name = "flame_arrow_chain"
+steps = ["flame_arrow", "burst", "pyroclasm"]
+main = true
+window = 3.0
+[[chains]]
+name = "ice_chain"
+steps = ["ice_chain", "cold_wave"]
+window = 3.0
+
+# level_of: has that skill's level and specialisations. button: another version of that skill, which also shares its cooldown.
+# needs: you have it only with that specialisation. during: only while that buff is up. opened: only for a moment after another skill opens it.
+# uses: casts it can store; one comes back per cooldown. stacks: with during, at least so many of that buff.
+# fixed_gap: combat speed does not shorten the pause after it. fixed_cooldown: other skills do not shorten its cooldown.
+# steps: what a cast does. Each does one thing: land a hit, launch something that reads your buffs a moment later, burn, give or end a
+#   buff, make a cooldown come sooner or reset it, or open another skill. after = a delay in timing.toml. up / down = only if that buff
+#   has at least / less than `left` seconds left at the cast; with up also stacks = at least, most = at most so many stacks.
+#   give can add several stacks at once (add), spend takes some off (by), open can be for several casts (uses). spec, level = only with that specialisation or level.
+# unlocks: what a specialisation or level changes about numbers, or why nothing. Every specialisation must be here or in a rule.
+#   faster shortens the pause after the skill and the delays it names; hits_faster only the delays, for something that attacks by itself.
+# A number may be the name of one in skills.toml. For a burn in [procs] there are also <name>.duration and <name>.tick_every, the seconds between
+# two ticks, and [per_level] there has numbers that grow with a level (see data/cleric/).
+[[skills]]
+name = "flame_arrow"
+label = "Flame Arrow"
+steps = [
+  { launch = "flame_arrow" },
+]
+unlocks = [
+  { spec = 1, mp_times = 1.2, skills = ["flame_arrow", "burst", "pyroclasm"] },
+  { spec = 2, no_damage = "absorbs HP", note = true },
+]
+[[skills]]
+name = "burst"
+label = "Burst"
+level_of = "flame_arrow"
+steps = [
+  { launch = "burst" },
+]
+[[skills]]
+name = "pyroclasm"
+label = "Pyroclasm"
+level_of = "flame_arrow"
+steps = [
+  { launch = "pyroclasm" },
+  { give = "pyroclasm", after = "pyroclasm_boost", lasts = "pyroclasm_duration", spec = 4 },
+]
+[[skills]]
+name = "firestorm"
+label = "Firestorm"
+steps = [
+  { launch = "firestorm" },
+]
+unlocks = [
+  { spec = 1, mp_times = 0.5 },
+  { spec = 2, faster = 1.2, delays = ["firestorm_first"] },
+  { spec = 3, no_damage = "the target heals less", note = true },
+]
+[[skills]]
+name = "bittercold_wind"
+label = "Bittercold Wind"
+steps = [
+  { launch = "bittercold" },
+  { sooner = "frost", by = 20, spec = 5 },
+]
+unlocks = [
+  { spec = 1, hit_times = 1.25 },
+  { spec = 2, no_damage = "castable while moving" },
+  { spec = 3, no_damage = "pulls the targets", note = true },
+  { spec = 5, unchecked = "-20 s Frost cooldown" },
+]
+[[skills]]
+name = "blaze"
+label = "Blaze"
+during = "fire_mark"
+steps = [
+  { land = "blaze", after = "blaze" },
+  { land = "blaze_delayed", after = "blaze_delayed", spec = 3 },
+  { sooner = "wish", by = 3, spec = 5 },
+]
+unlocks = [
+  { spec = 1, no_damage = "absorbs HP", note = true },
+  { spec = 2, mp_times = 1.5 },
+]
+[[skills]]
+name = "winters_shackles"
+label = "Winter's Shackles"
+steps = [
+  { land = "shackles", after = "winters_shackles" },
+  { open = "winters_illusion", lasts = 3, spec = 4 },
+  { give = "fragments", after = "fragments", lasts = "fragments_duration", spec = 3 },
+]
+unlocks = [
+  { spec = 1, no_damage = "castable while moving" },
+  { spec = 2, no_damage = "may Frost the target", note = true },
+  { spec = 5, cooldown_add = -15 },
+]
+[[skills]]
+name = "wish"
+label = "Wish of Concentration"
+steps = [
+  { give = "wish", after = "self_buff" },
+  { sooner = "all", by = "wish_reduction", spec = 5 },
+]
+unlocks = [
+  { spec = 1, mp_times = 0.9 },
+]
+[[skills]]
+name = "hellfire"
+label = "Hellfire"
+steps = [
+  { land = "hellfire_big", after = "hellfire_first", up = "overheated", left = "overheated_margin" },
+  { land = "hellfire", after = "hellfire_first", down = "overheated", left = "overheated_margin" },
+  { land = "hellfire_big", after = "hellfire_second", up = "overheated", left = "overheated_margin" },
+  { land = "hellfire", after = "hellfire_second", down = "overheated", left = "overheated_margin" },
+  { burn = "hellfire_burn", after = "hellfire_first", spec = 2 },
+  { end = "overheated", up = "overheated", left = "overheated_margin" },
+  { give = "overheated", after = "overheated", lasts = "overheated_duration", down = "overheated", left = "overheated_margin" },
+]
+unlocks = [
+  { spec = 1, charge_faster = 1.3, skills = ["hellfire", "hellfire_1", "hellfire_2"] },
+  { spec = 3, no_damage = "castable while moving" },
+  { spec = 5, cooldown_add = -15, skills = ["hellfire", "hellfire_1", "hellfire_2"] },
+]
+[[skills]]
+name = "frost"
+label = "Frost"
+steps = [
+  { land = "frost", after = "frost" },
+]
+unlocks = [
+  { spec = 1, mp_add = -200 },
+  { spec = 2, cooldown_add = -5 },
+  { spec = 4, no_damage = "more Frost on players", note = true },
+  { spec = 5, no_damage = "longer Frost", note = true },
+]
+[[skills]]
+name = "frost_burst"
+label = "Frost Burst"
+during = "frost_burst"
+steps = [
+  { land = "frost_burst", after = "frost_burst" },
+]
+unlocks = [
+  { spec = 1, no_damage = "absorbs HP" },
+  { spec = 2, no_damage = "castable while moving" },
+  { spec = 3, no_damage = "knocks back", note = true },
+  { spec = 4, unchecked = "always crits" },
+  { spec = 5, not_built = "50% cooldown reset" },
+]
+[[skills]]
+name = "element_enhancement"
+label = "Element Enhancement"
+stigma = true
+steps = [
+  { give = "element_enhancement", after = "self_buff" },
+]
+unlocks = [
+  { level = 20, add = { ee_element = "ee_element_20" } },
+]
+[[skills]]
+name = "cold_storm"
+label = "Cold Storm"
+stigma = true
+steps = [
+  { launch = "cold_storm" },
+  { give = "cold_storm", after = "cold_storm_debuff", lasts = "frostbite.duration" },
+]
+[[skills]]
+name = "fire_wall"
+label = "Fire Wall"
+stigma = true
+steps = [
+  { launch = "fire_wall" },
+  { give = "fire_wall", after = "fire_wall_first", lasts = "embers.duration" },
+]
+unlocks = [
+  { level = 15, add = { fire_wall_hits = "fire_wall_hits_15" } },
+]
+[[skills]]
+name = "delayed_explosion"
+label = "Delayed Explosion"
+stigma = true
+steps = [
+  { give = "delayed_explosion", after = "delayed_debuff", until = "delayed_debuff_end" },
+  { land = "delayed_explosion", after = "delayed_explosion" },
+]
+unlocks = [
+  { level = 20, add = { vulnerable = "vulnerable_20" } },
+]
+[[skills]]
+name = "glacial_smite"
+label = "Glacial Smite"
+stigma = true
+steps = [
+  { land = "glacial_smite", after = "glacial_smite" },
+]
+unlocks = [
+  { level = 5, hit_percent = "smite_one_target" },
+]
+[[skills]]
+name = "steel_barrier"
+label = "Steel Barrier"
+stigma = true
+nothing = "a shield"
+[[skills]]
+name = "winters_illusion"
+label = "Winter's Illusion"
+level_of = "winters_shackles"
+needs = { skill = "winters_shackles", spec = 4 }
+opened = true
+steps = [
+  { land = "winters_illusion", after = "winters_illusion" },
+]
+[[skills]]
+name = "ice_chain"
+label = "Ice Chain"
+steps = [
+  { land = "ice_chain", after = "ice_chain" },
+]
+unlocks = [
+  { spec = 1, mp_times = 0.8, skills = ["ice_chain", "cold_wave"], unchecked = "-20% MP cost" },
+  { spec = 2, faster = 1.2, skills = ["ice_chain", "cold_wave"], delays = ["ice_chain", "cold_wave"], unchecked = "+20% skill speed" },
+  { spec = 3, hit_times = 1.12, skills = ["ice_chain", "cold_wave"], unchecked = "+12% damage to one target" },
+  { spec = 4, unchecked = "-1 s Winter's Shackles cooldown" },
+  { spec = 5, not_built = "5% chance of Frost" },
+]
+[[skills]]
+name = "cold_wave"
+label = "Cold Wave"
+level_of = "ice_chain"
+steps = [
+  { land = "cold_wave", after = "cold_wave" },
+]
+[[skills]]
+name = "assault_bombardment"
+label = "Assault Bombardment"
+stigma = true
+fixed_gap = true
+fixed_cooldown = true
+steps = [
+  { give = "assault_bombardment", after = "assault_buff", lasts = "assault_duration", level = 5, of = "assault_bombardment" },
+  { land = "bombardment", after = "assault_bombardment" },
+]
+[[skills]]
+name = "divine_burst"
+label = "Divine Burst"
+stigma = true
+steps = [
+  { land = "divine_burst", after = "divine_burst" },
+]
+[[skills]]
+name = "hellfire_1"
+label = "Hellfire, level 1"
+button = "hellfire"
+steps = [
+  { land = "hellfire_big", after = "hellfire_first", up = "overheated", left = "overheated_margin" },
+  { land = "hellfire", after = "hellfire_first", down = "overheated", left = "overheated_margin" },
+  { burn = "hellfire_burn", after = "hellfire_first", share = 0.5, spec = 2 },
+  { end = "overheated", up = "overheated", left = "overheated_margin" },
+  { give = "overheated", after = "overheated", lasts = "overheated_duration", down = "overheated", left = "overheated_margin" },
+]
+[[skills]]
+name = "hellfire_2"
+label = "Hellfire, level 2"
+button = "hellfire"
+steps = [
+  { land = "hellfire_big", after = "hellfire_first", up = "overheated", left = "overheated_margin" },
+  { land = "hellfire", after = "hellfire_first", down = "overheated", left = "overheated_margin" },
+  { burn = "hellfire_burn", after = "hellfire_first", share = 0.5, spec = 2 },
+  { end = "overheated", up = "overheated", left = "overheated_margin" },
+  { give = "overheated", after = "overheated", lasts = "overheated_duration", down = "overheated", left = "overheated_margin" },
+]
+[[skills]]
+name = "arctic_armor"
+label = "Arctic Armor"
+stigma = true
+nothing = "protects you; its x1.5 on Absorb Essence is left out"
+
+# Everything that does damage. element: physical, fire, water, earth or wind.
+# skill: it does the damage of a hit of that skill. share_of: a part of a skill's whole damage, see [procs] in skills.toml. passive: has a tooltip of its own there.
+# volley: several hits, or one that has to fly; with `lasts` instead of `hits` it goes on until so many seconds after the cast. burns_as: under which name its damage over time is listed.
+# kind: own = your hit; summon = the hit of something you summoned; triggered = set off by another hit, or late; burn = damage over time.
+[[sources]]
+name = "flame_arrow"
+label = "Flame Arrow"
+element = "fire"
+kind = "own"
+skill = "flame_arrow"
+volley = { first = "flame_arrow", hits = 1 }
+multi_hit = { points = 50, spec = 3, of = "flame_arrow" }
+[[sources]]
+name = "burst"
+label = "Burst"
+element = "fire"
+kind = "own"
+skill = "burst"
+volley = { first = "burst", hits = 1 }
+multi_hit = { points = 50, spec = 3, of = "flame_arrow" }
+[[sources]]
+name = "pyroclasm"
+label = "Pyroclasm"
+element = "fire"
+kind = "own"
+skill = "pyroclasm"
+volley = { first = "pyroclasm", hits = 1 }
+multi_hit = { points = 50, spec = 3, of = "flame_arrow" }
+[[sources]]
+name = "firestorm"
+label = "Firestorm"
+element = "fire"
+kind = "own"
+skill = "firestorm"
+volley = { first = "firestorm_first", every = "firestorm_step", hits = 5, grows_from = 1.15, grows = 0.15, spec = 5 }
+[[sources]]
+name = "bittercold"
+label = "Bittercold Wind"
+element = "water"
+kind = "summon"
+skill = "bittercold_wind"
+volley = { first = "bittercold_first", every = "bittercold_step", hits = 20 }
+always_crit = { spec = 4, of = "bittercold_wind" }
+[[sources]]
+name = "blaze"
+label = "Blaze"
+element = "fire"
+kind = "own"
+skill = "blaze"
+always_multi_hit = { spec = 4, of = "blaze" }
+[[sources]]
+name = "blaze_delayed"
+label = "Blaze, delayed"
+element = "fire"
+kind = "triggered"
+share_of = "blaze"
+[[sources]]
+name = "shackles"
+label = "Winter's Shackles"
+element = "water"
+kind = "own"
+skill = "winters_shackles"
+[[sources]]
+name = "hellfire"
+label = "Hellfire"
+element = "fire"
+kind = "own"
+skill = "hellfire"
+always_multi_hit = { spec = 4, of = "hellfire" }
+[[sources]]
+name = "hellfire_big"
+label = "Hellfire, Overheated"
+element = "fire"
+kind = "own"
+skill = "hellfire"
+times = "overheated_multiplier"
+always_multi_hit = { spec = 4, of = "hellfire" }
+[[sources]]
+name = "frost"
+label = "Frost"
+element = "water"
+kind = "own"
+skill = "frost"
+[[sources]]
+name = "frost_burst"
+label = "Frost Burst"
+element = "water"
+kind = "own"
+skill = "frost_burst"
+always_crit = { spec = 4, of = "frost_burst" }
+[[sources]]
+name = "cold_storm"
+label = "Cold Storm"
+element = "water"
+kind = "summon"
+skill = "cold_storm"
+volley = { first = "cold_storm", hits = 1, burn = "frostbite", burn_after = "cold_storm_debuff" }
+[[sources]]
+name = "frostbite"
+label = "Cold Storm, extra"
+element = "water"
+kind = "triggered"
+share_of = "cold_storm"
+burns_as = "dot"
+[[sources]]
+name = "fire_wall"
+label = "Fire Wall"
+element = "fire"
+kind = "summon"
+skill = "fire_wall"
+volley = { first = "fire_wall_first", every = "fire_wall_step", hits = "fire_wall_hits", burn = "embers", burn_after = "fire_wall_first" }
+[[sources]]
+name = "embers"
+label = "Fire Wall, extra"
+element = "fire"
+kind = "triggered"
+share_of = "fire_wall"
+burns_as = "dot"
+[[sources]]
+name = "delayed_explosion"
+label = "Delayed Explosion"
+element = "fire"
+kind = "triggered"
+skill = "delayed_explosion"
+[[sources]]
+name = "glacial_smite"
+label = "Glacial Smite"
+element = "water"
+kind = "own"
+skill = "glacial_smite"
+always_multi_hit = { level = 20, of = "glacial_smite" }
+[[sources]]
+name = "fire_mark"
+label = "Fire Mark"
+element = "fire"
+kind = "triggered"
+passive = "fire_mark"
+[[sources]]
+name = "grace"
+label = "Grace of Enhancement"
+element = "fire"
+kind = "triggered"
+passive = "grace"
+[[sources]]
+name = "cold_snap"
+label = "Cold Snap"
+element = "water"
+kind = "triggered"
+passive = "cold_snap"
+[[sources]]
+name = "vitality"
+label = "Vitality Evaporation"
+element = "fire"
+kind = "triggered"
+passive = "vitality"
+[[sources]]
+name = "dot"
+label = "Damage over time"
+element = "fire"
+kind = "burn"
+[[sources]]
+name = "winters_illusion"
+label = "Winter's Illusion"
+element = "water"
+kind = "own"
+skill = "winters_illusion"
+[[sources]]
+name = "ice_chain"
+label = "Ice Chain"
+element = "water"
+kind = "own"
+skill = "ice_chain"
+[[sources]]
+name = "cold_wave"
+label = "Cold Wave"
+element = "water"
+kind = "own"
+skill = "cold_wave"
+[[sources]]
+name = "bombardment"
+label = "Assault Bombardment"
+element = "water"
+kind = "own"
+skill = "assault_bombardment"
+[[sources]]
+name = "hellfire_burn"
+label = "Hellfire, burn"
+element = "fire"
+kind = "burn"
+share_of = "hellfire"
+share_hits = 2                # a full Hellfire hits twice
+burns_as = "hellfire_burn"
+[[sources]]
+name = "divine_burst"
+label = "Divine Burst"
+element = "fire"
+kind = "own"
+skill = "divine_burst"
+
+# Buffs on you and debuffs on the target. stacks: how many there can be; all last as long as the newest. from: the skill that gives it. show: print its uptime.
+[[buffs]]
+name = "element_enhancement"
+label = "Element Enhancement"
+from = "element_enhancement"
+show = true
+[[buffs]]
+name = "wish"
+label = "Wish"
+from = "wish"
+show = true
+[[buffs]]
+name = "fragments"
+label = "Winter's Fragments"
+show = true
+[[buffs]]
+name = "overheated"
+label = "Overheated"
+[[buffs]]
+name = "pyroclasm"
+label = "Pyroclasm"
+from = "pyroclasm"
+show = true
+[[buffs]]
+name = "delayed_explosion"
+label = "Delayed Explosion"
+from = "delayed_explosion"
+show = true
+[[buffs]]
+name = "fire_mark"
+label = "Fire Mark"
+[[buffs]]
+name = "fire_wall"
+label = "Fire Wall"
+from = "fire_wall"
+[[buffs]]
+name = "cold_storm"
+label = "Cold Storm"
+from = "cold_storm"
+[[buffs]]
+name = "frost_burst"
+label = "Frost Burst"
+from = "frost_burst"
+[[buffs]]
+name = "slow"
+label = "Slow"
+[[buffs]]
+name = "assault_bombardment"
+label = "Assault Bombardment"
+from = "assault_bombardment"
+
+# What hits set off, in the order it is tried. Only your own and summoned hits do. from, except, element: which of them.
+# during: one of these is up, with at least `stacks` stacks. on_crit: only a crit does it. side: front, back or side.
+# target_hp_above, target_hp_below: percent. every: at most once in so many seconds. chance: rolled last.
+[[procs]]
+name = "absorb_essence"
+every = 1
+then = [{ gain_mp = "mp_on_hit" }]
+[[procs]]
+name = "embers"
+level = 5
+of = "fire_wall"
+during = ["fire_wall"]
+every = "embers.interval"
+then = [{ land = "embers" }]
+[[procs]]
+name = "frostbite"
+level = 5
+of = "cold_storm"
+during = ["cold_storm"]
+every = "frostbite.interval"
+then = [{ land = "frostbite" }]
+[[procs]]
+name = "fire_mark"             # must come before the next one: a hit does not profit from its own mark
+level = 1
+of = "fire_mark"
+element = "fire"
+during = ["fire_mark"]
+every = "fire_mark.interval"
+chance = "fire_mark.chance"
+then = [{ land = "fire_mark" }]
+[[procs]]
+name = "leave_a_fire_mark"
+level = 1
+of = "fire_mark"
+element = "fire"
+then = [{ give = "fire_mark", lasts = "fire_mark.duration" }]
+[[procs]]
+name = "grace"
+level = 1
+of = "grace"
+every = "grace.interval"
+chance = "grace.chance"
+then = [{ land = "grace" }]
+[[procs]]
+name = "cold_snap"
+level = 1
+of = "cold_snap"
+during = ["slow", "cold_storm"]
+every = "cold_snap.interval"
+chance = "cold_snap.chance"
+then = [{ land = "cold_snap" }]
+[[procs]]
+name = "vitality"
+level = 1
+of = "vitality"
+target_hp_above = "vitality.min_target_hp"
+every = "vitality.interval"
+then = [{ land = "vitality" }]
+[[procs]]
+name = "open_frost_burst"      # dummies and bosses cannot be Frozen, so on them nothing else opens it
+level = 1
+of = "frost_burst"
+except = ["fire_wall"]
+every = "frost_burst.interval"
+chance = "frost_burst.chance"
+then = [{ give = "frost_burst", lasts = "frost_burst.duration" }]
+[[procs]]
+name = "firestorm"
+from = ["firestorm"]
+spec = 4
+of = "firestorm"
+then = [{ sooner = "hellfire", by = 2 }]
+[[procs]]
+name = "pyroclasm"
+from = ["pyroclasm"]
+spec = 5
+of = "flame_arrow"
+then = [{ reset = "blaze" }]
+[[procs]]
+name = "winters_shackles"
+from = ["shackles"]
+then = [{ give = "slow", lasts = 3 }]
+[[procs]]
+name = "ice_chain"
+from = ["ice_chain"]
+then = [{ give = "slow", lasts = 5 }]
+[[procs]]
+name = "ice_chain_4"
+from = ["ice_chain", "cold_wave"]
+spec = 4
+of = "ice_chain"
+then = [{ sooner = "winters_shackles", by = 1 }]
+[[procs]]
+name = "frost"
+from = ["frost"]
+spec = 3
+of = "frost"
+then = [{ reset = "frost_burst" }]
+
+# What changes your numbers during a fight. The stat screen has everything that always holds.
+# during, without: only while that buff is up, or is not. per_stack: once for each stack of it. mp_below, target_hp_below: percent. side: front, back or side.
+# double, critical_hit, crit_damage, multi_hit, side_boost: added to that stat. hit_times: a multiplier. speed, max_mp: yours.
+# attack: Attack increase in %. boost: joins the damage boosts. element_boost: a pile of its own. taken: the target takes more.
+# The order is the order of adding up, which decides the last digits.
+[[mods]]
+during = "element_enhancement"
+boost = "ee_boost"             # worked out in src/classes/sorcerer.rs: half of what two passives give, once more
+element_boost = "ee_element"
+double = "ee_double"
+[[mods]]
+during = "element_enhancement"
+only = ["grace"]
+hit_times = "ee_grace"
+[[mods]]                       # Grace of Enhancement is on the stat screen, but needs 25% MP
+mp_below = 25
+without = "element_enhancement"
+boost = "grace_lost"
+[[mods]]
+mp_below = 25
+during = "element_enhancement"
+boost = "grace_lost_ee"
+[[mods]]                       # Robe of Earth, the same with 50%
+mp_below = 50
+critical_hit = "earth_lost"
+[[mods]]
+during = "assault_bombardment"
+attack = "assault_attack"
+[[mods]]
+during = "wish"
+attack = "wish_attack"
+without_spec = 2
+of = "wish"
+[[mods]]
+during = "wish"
+attack = "wish_attack"
+times = 2
+spec = 2
+of = "wish"
+[[mods]]
+during = "wish"
+element_boost = "wish_element"
+[[mods]]
+during = "wish"
+max_mp = "wish_mp"
+spec = 3
+of = "wish"
+[[mods]]
+during = "wish"
+speed = "wish_speed"
+spec = 4
+of = "wish"
+[[mods]]
+during = "fragments"
+boost = "fragments_pve"
+[[mods]]
+during = "fragments"
+element = "water"
+element_boost = "fragments_water"
+[[mods]]
+during = "pyroclasm"
+element = "fire"
+element_boost = "pyroclasm_fire"
+[[mods]]                       # not its own explosion, and no burns
+during = "delayed_explosion"
+except = ["delayed_explosion", "dot", "hellfire_burn"]
+taken = "vulnerable"

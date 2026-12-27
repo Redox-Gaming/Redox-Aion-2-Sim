@@ -1,0 +1,95 @@
+# A made-up class that shows the format. Copy this folder, then rename the class here and in its folder's name.
+# docs/ADDING_A_CLASS.md explains every word.
+name = "warden"
+label = "Warden"
+passives = ["thorns"]
+
+# The left click chain. The main one fills every gap.
+[[chains]]
+name = "slash_chain"
+steps = ["slash", "backhand"]
+main = true
+window = 3.0
+
+[[skills]]
+name = "slash"
+label = "Slash"
+steps = [{ land = "slash", after = "slash" }]
+unlocks = [                      # every specialisation from 1 to 5 must be somewhere in this file
+  { spec = 1, hit_times = 1.2, skills = ["slash", "backhand"] },
+  { spec = 2, no_damage = "absorbs HP" },
+  { spec = 3, mp_times = 0.5 },
+  { spec = 4, no_damage = "castable while moving" },
+]                                # 5 is on the source below
+[[skills]]
+name = "backhand"
+label = "Backhand"
+level_of = "slash"
+steps = [{ land = "backhand", after = "slash" }]
+[[skills]]
+name = "crusher"
+label = "Crusher"
+steps = [
+  { land = "crusher", after = "crusher" },
+  { sooner = "war_cry", by = 2, spec = 5 },
+]
+unlocks = [
+  { spec = 1, cooldown_add = -5 },
+  { spec = 2, faster = 1.2, delays = ["crusher"], unchecked = "+20% skill speed" },
+  { spec = 3, no_damage = "longer Stun" },
+  { spec = 4, not_built = "more damage to stunned targets" },
+]
+[[skills]]
+name = "war_cry"
+label = "War Cry"
+stigma = true
+steps = [{ give = "war_cry", after = "self_buff" }]   # as long as `duration` in skills.toml says
+[[skills]]
+name = "shield_wall"
+label = "Shield Wall"
+stigma = true
+nothing = "protects you"
+
+[[sources]]
+name = "slash"
+label = "Slash"
+element = "physical"
+kind = "own"
+skill = "slash"
+multi_hit = { points = 50, spec = 5, of = "slash" }
+[[sources]]
+name = "backhand"
+label = "Backhand"
+element = "physical"
+kind = "own"
+skill = "backhand"
+[[sources]]
+name = "crusher"
+label = "Crusher"
+element = "physical"
+kind = "own"
+skill = "crusher"
+[[sources]]
+name = "thorns"
+label = "Thorns"
+element = "earth"
+kind = "triggered"
+passive = "thorns"
+
+[[buffs]]
+name = "war_cry"
+label = "War Cry"
+from = "war_cry"
+show = true
+
+[[procs]]                        # what hits set off
+name = "thorns"
+level = 1
+of = "thorns"
+every = "thorns.interval"
+chance = "thorns.chance"
+then = [{ land = "thorns" }]
+
+[[mods]]                         # what changes your numbers during a fight
+during = "war_cry"
+attack = "war_cry_attack"

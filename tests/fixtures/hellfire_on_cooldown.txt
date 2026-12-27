@@ -1,0 +1,28 @@
+name: Hellfire on cooldown
+# Reads top to bottom before every cast and uses the first line that is ready and allowed.
+# Lines under "opener:" run once, in order. README.md lists the words for conditions.
+
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+element_enhancement
+delayed_explosion
+hellfire
+fire_wall
+cold_storm
+
+priority:
+delayed_explosion if hellfire.cooldown < 1
+hellfire
+fire_wall
+cold_storm
+element_enhancement
+winters_shackles
+winters_illusion
+bittercold_wind
+wish
+blaze
+firestorm
+steel_barrier
+flame_arrow_chain

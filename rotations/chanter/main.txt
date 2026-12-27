@@ -1,0 +1,19 @@
+name: Chanter
+class: chanter
+# Made for holding left and right click: left click is Onslaught, right click the game's Macro with two lines of one slot each.
+#   Line 1, stacked, first at the bottom: Power of the Storm, Tempest's Call, Spinning Strike, Dark Crush
+#   Line 2: Incandescent Blow
+# Nothing is pressed by hand, so no line is marked, and --late changes nothing.
+# Undefeated Mantra stays on all the time; the stat screen has it.
+# Impactful Crush, Rushing Smash, Wave Blow and Obliterate are left out: the attacks of the two buttons do more in the same time.
+
+priority:
+# ---- macro, line 1 ----
+power_of_the_storm
+tempests_call
+spinning_strike
+dark_crush if not dark_crush.last   # open for 2 s after Spinning Strike. Again and again (specialisation 5) is worth less than left click
+# ---- macro, line 2 ----
+incandescent_blow if not (incandescent_blow.last or bursting_blow.last)
+# ---- left click ----
+onslaught_chain

@@ -1,0 +1,32 @@
+name: Double Hellfire, simplified
+# NOT the real rotation: it only ever pairs around Wish. The real rules are in double_hellfire_guide.txt.
+# Every Hellfire that grants Overheated is followed by a second one within 7 s.
+# The first waits until Wish is close, because Wish and Firestorm bring the second back in time.
+
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+delayed_explosion
+hellfire
+element_enhancement
+fire_wall
+cold_storm
+
+priority:
+delayed_explosion if overheated.up and hellfire.cooldown < 1
+hellfire if overheated.up
+hellfire if wish.cooldown < 4
+fire_wall
+cold_storm
+element_enhancement
+winters_shackles
+winters_illusion
+bittercold_wind
+# After the two above, so its 10 s come off their cooldowns too.
+wish if overheated.up and hellfire.cooldown > 1
+wish if hellfire.cooldown > 12
+blaze
+firestorm
+steel_barrier
+flame_arrow_chain

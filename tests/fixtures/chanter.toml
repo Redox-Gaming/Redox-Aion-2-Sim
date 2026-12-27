@@ -1,0 +1,61 @@
+# A Chanter frozen for the tests.
+name = "A Chanter"
+class = "chanter"
+
+[stats]
+critical_hit = 1519.0
+crit_damage_boost = 36.97
+double = 10.7
+perfect = 33.82
+multi_hit = 6.5
+cooldown_reduction = 11.0
+combat_speed = 15.0
+attack = 2131.0
+gear_attack = 1551.0         # ESTIMATE: all Attack but Attack Bonus and about 124 more
+attack_increase = 9.08
+pve_attack = 268.0
+front_attack = 9.0
+weapon_damage_boost = 11.59
+power_shard_damage_boost = 125.0
+damage_boost = 8.89
+pve_damage_boost = 44.26
+max_mp = 3361.0
+mp_regen = 125.0
+mp_cost_reduction = 3.7
+boss_attack = 151.0
+boss_damage_boost = 3.5
+penetration = 1380.0
+back_attack = 23.0
+front_critical_hit = 10.0
+back_critical_hit = 115.0
+
+[levels]
+onslaught = 16               # also Resonance Crush, Bolt Crush, Storm Chain
+incandescent_blow = 17       # also Bursting Blow
+spinning_strike = 16
+dark_crush = 14              # also Piercing Strike
+impactful_crush = 15         # also Crushing Blow
+wave_blow = 5
+rushing_smash = 16
+heat_wave_blow = 3
+recuperation = 16
+# Passives
+earths_promise = 15
+winds_promise = 19
+
+[stigmas]
+power_of_the_storm = 20
+tempests_call = 20
+undefeated_mantra = 20
+obliterate = 5
+impeding_authority = 11
+focused_defense = 6
+
+[specs]
+onslaught = [4, 5]
+incandescent_blow = [3, 5]
+spinning_strike = [3, 5]
+dark_crush = [3]               # 5 is chosen too, but opens at level 16
+impactful_crush = [1, 3]
+rushing_smash = [4, 5]
+recuperation = [1, 5]

@@ -1,0 +1,64 @@
+# A made-up character that shows the format. Copy this file, rename it and fill in your own numbers.
+name = "Example Chanter"
+class = "chanter"
+
+# From the stat screen, without buffs or scrolls.
+[stats]
+critical_hit = 1200.0
+crit_damage_boost = 20.0
+double = 10.0
+perfect = 20.0
+multi_hit = 10.0
+cooldown_reduction = 10.0
+combat_speed = 20.0
+attack = 2500.0
+gear_attack = 1700.0
+attack_increase = 15.0
+pve_attack = 250.0
+front_attack = 10.0
+weapon_damage_boost = 10.0
+power_shard_damage_boost = 100.0
+damage_boost = 10.0
+pve_damage_boost = 30.0
+max_mp = 4000.0
+mp_regen = 150.0
+mp_cost_reduction = 5.0
+boss_attack = 100.0
+boss_damage_boost = 0.0
+penetration = 1500.0
+back_attack = 10.0
+front_critical_hit = 0.0
+back_critical_hit = 100.0
+
+[levels]
+onslaught = 20               # also Resonance Crush, Bolt Crush, Storm Chain
+incandescent_blow = 20       # also Bursting Blow
+spinning_strike = 20
+dark_crush = 20              # also Piercing Strike
+impactful_crush = 20
+wave_blow = 10
+rushing_smash = 20
+heat_wave_blow = 10
+recuperation = 20
+# Passives
+earths_promise = 10
+winds_promise = 10
+
+[stigmas]
+power_of_the_storm = 20
+tempests_call = 20
+undefeated_mantra = 20
+obliterate = 5
+other = 2
+
+[on_screen]
+undefeated_mantra = 20       # its level when you read your stats, 0 if it was off
+
+[specs]
+onslaught = [4, 5]
+incandescent_blow = [3, 5]
+spinning_strike = [3, 5]
+dark_crush = [3, 5]
+impactful_crush = [1, 3]
+rushing_smash = [4, 5]
+recuperation = [1, 5]

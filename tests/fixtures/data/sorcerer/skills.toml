@@ -1,0 +1,213 @@
+# The Sorcerer's numbers, before the 2026-12-23 patch.
+#
+# Damage of one cast in the game's own words: ratio x Attack + the number of your skill level.
+# ratio (in %), levels (level 1, 2, 3 ...), durations and cooldowns come from shugo.gg/skills/sorcerer, game data of
+# 2026-12-17. They give the average of every tooltip seen (levels 1 to 20) to within 0.1%; exceptions are marked.
+# The page counts the number once per hit: with hits = 5 the whole skill does ratio x Attack + number / 5, a fifth per hit.
+# A name that ends in a number, such as cooldown_10, is added from that level of a stigma on.
+# Lines marked FITTED or MEASURED come from logs, INFERRED ones are our reading.
+# Damage and cooldowns here leave out specialisations; the simulator adds the chosen ones.
+
+[buffs]
+ee_element = 20.0            # Element Enhancement: Fire and Water Boost, points
+ee_element_20 = 10.0
+ee_passives = 1.5            # times Robe of Flame from level 10, and Grace of Enhancement from level 15
+wish_attack = 10.0           # % Attack, tooltip. Wish 2 gives it twice. Seen at level 20 only; taken as the same at every level
+wish_element = 10.0          # Wish buff tooltip: +10% all Element Boost. The same
+wish_speed = 10.0
+wish_reduction = 10.0
+wish_mp = 500.0              # Wish 3, only while Wish is up
+fragments_duration = 10.0    # Winter's Fragments, seen at level 20 only
+fragments_pve = 7.0
+fragments_water = 7.0
+pyroclasm_duration = 10.0
+pyroclasm_fire = 5.0
+overheated_duration = 7.0
+overheated_multiplier = 2.5
+overheated_margin = 0.1      # must have this much left at release
+vulnerable = 15.0            # % more damage from you: Delayed Explosion
+vulnerable_20 = 10.0
+smite_one_target = 5.0       # % more from Glacial Smite with one target, from level 5. The tooltip's low end
+fire_wall_hits = 9.0         # INFERRED: a hit every 0.35 s for 3 s
+fire_wall_hits_15 = 6.0      # 15 hits in 5 s, MEASURED at level 20
+assault_duration = 5.0       # Assault Bombardment, from level 5
+assault_attack = 20.0
+
+# Passives. The stat screen already has what they give all the time, so these only count when a fight changes them.
+[passives]
+robe_of_flame_pve = 1.0      # points of PvE Damage Boost per level
+robe_of_flame_double = 0.2   # points of Double per level
+grace_pve = 20.0             # at every level; lost below 25% MP
+robe_of_earth_crit = 105.0   # Critical Hit at level 1; lost below 50% MP
+robe_of_earth_crit_per_level = 5.0
+absorb_essence_mp = 25.0     # MP at level 1 for landing a hit, once per second
+absorb_essence_mp_per_level = 5.0
+
+[skills.flame_arrow]
+ratio = 63.0
+levels = [62, 89, 117, 144, 185, 236, 296, 346, 397, 447, 498, 558, 609, 645, 673, 710, 746, 783, 820, 848, 875, 902, 930, 957, 985, 1012, 1039, 1067, 1094, 1122, 1149, 1176, 1204, 1231, 1259, 1286, 1313, 1341, 1368, 1396]
+mp = -100
+[skills.burst]
+ratio = 70.25
+levels = [66, 97, 127, 158, 204, 260, 327, 383, 440, 496, 552, 619, 676, 717, 747, 788, 830, 871, 912, 942, 973, 1003, 1034, 1065, 1095, 1126, 1156, 1187, 1217, 1248, 1278, 1309, 1340, 1370, 1401, 1431, 1462, 1492, 1523, 1553]
+mp = -100
+[skills.pyroclasm]
+ratio = 82.0
+levels = [73, 109, 144, 180, 234, 299, 378, 443, 509, 575, 641, 719, 785, 833, 868, 916, 964, 1012, 1060, 1096, 1132, 1167, 1203, 1239, 1274, 1310, 1346, 1381, 1417, 1453, 1488, 1524, 1560, 1595, 1631, 1667, 1702, 1738, 1774, 1809]
+mp = -144                    # tooltip; the page says 120
+[skills.firestorm]
+ratio = 231.0
+levels = [680, 1185, 1685, 2190, 2945, 3870, 4970, 5895, 6825, 7750, 8675, 9775, 10705, 11380, 11880, 12560, 13235, 13910, 14585, 15090, 15590, 16090, 16595, 17095, 17600, 18100, 18605, 19105, 19610, 20110, 20615, 21115, 21620, 22120, 22625, 23125, 23630, 24130, 24635, 25135]
+hits = 5
+cooldown = 5.0
+mp = 250
+[skills.bittercold_wind]
+ratio = 1294.0
+levels = [26580, 37840, 49100, 65980, 86760, 111400, 132180, 152940, 173700, 194480, 219120, 239900, 255040, 266300, 281440, 296580, 311720, 326860, 338120, 349380, 360620, 371880, 383140, 394400, 405660, 416920, 428180, 439440, 450700, 461940, 473200, 484460, 495720, 506980, 518240, 529500, 540760, 552020, 563260, 574520]
+hits = 20
+cooldown = 20.0
+mp = 150
+[skills.blaze]
+ratio = 231.85
+levels = [238, 339, 439, 591, 777, 998, 1184, 1370, 1556, 1742, 1963, 2149, 2284, 2385, 2521, 2657, 2792, 2928, 3029, 3129, 3230, 3331, 3432, 3533, 3634, 3735, 3835, 3936, 4037, 4138, 4239, 4340, 4441, 4541, 4642, 4743, 4844, 4945, 5046, 5147]
+cooldown = 5.0
+mp = -100
+[skills.winters_shackles]
+ratio = 538.55
+levels = [1021, 1373, 1805, 2318, 2750, 3182, 3615, 4047, 4560, 4992, 5307, 5541, 5856, 6171, 6486, 6801, 7036, 7270, 7504, 7738, 7973, 8207, 8441, 8676, 8910, 9144, 9378, 9613, 9847, 10081, 10315, 10550, 10784, 11018, 11253, 11487, 11721, 11955, 12190, 12424]
+cooldown = 45.0
+mp = 200
+[skills.wish]
+duration = [10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0]
+cooldown = 60.0
+mp = 100
+[skills.hellfire]            # full charge: two hits, each 1.5 times charge level 1. The tooltip's top is 3 times its bottom
+# INFERRED: the page says 273.1%. The tooltip (31234 to 94932 at level 20) gives 441.05% with exactly the page's 6721.
+# Taken as the same ratio at every level, as for all other skills.
+ratio = 441.05
+levels = [915, 1898, 2252, 2606, 2960, 3314, 3734, 4088, 4346, 4538, 4796, 5054, 5312, 5570, 5762, 5954, 6146, 6337, 6529, 6721, 6913, 7105, 7297, 7489, 7680, 7872, 8064, 8256, 8448, 8640, 8832, 9023, 9215, 9407, 9599, 9791, 9983, 10175, 10366, 10558]
+times = 1.5
+cooldown = 45.0
+mp = 200
+charge = 1.5                 # seconds at 100% speed, before the +30% skill speed
+[skills.hellfire_1]          # released at charge level 1: one hit. Shares Hellfire's damage numbers, level and cooldown
+times = 1.0
+cooldown = 45.0
+mp = 200
+charge = 0.5
+[skills.hellfire_2]          # charge level 2: one hit
+times = 1.4                  # MEASURED, 2 casts. The tooltip does not give it
+cooldown = 45.0
+mp = 200
+charge = 1.0
+[skills.frost]
+ratio = 94.0
+levels = [178, 239, 315, 404, 480, 555, 630, 706, 795, 871, 926, 967, 1022, 1077, 1132, 1187, 1228, 1269, 1309, 1350, 1391, 1432, 1473, 1514, 1555, 1596, 1637, 1677, 1718, 1759, 1800, 1841, 1882, 1923, 1964, 2005, 2045, 2086, 2127, 2168]
+cooldown = 30.0
+mp = 100
+[skills.frost_burst]
+ratio = 155.0
+levels = [395, 519, 667, 791, 916, 1040, 1164, 1312, 1436, 1527, 1594, 1685, 1776, 1866, 1957, 2025, 2092, 2159, 2227, 2294, 2362, 2429, 2497, 2564, 2631, 2699, 2766, 2834, 2901, 2969, 3036, 3103, 3171, 3238, 3306, 3373, 3441, 3508, 3575, 3643]
+cooldown = 10.0
+[skills.element_enhancement]
+duration = [10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5]
+cooldown = 60.0
+[skills.cold_storm]
+ratio = 160.0
+levels = [945, 1074, 1202, 1354, 1483, 1576, 1646, 1740, 1833, 1927, 2020, 2090, 2160, 2229, 2299, 2368, 2438, 2508, 2577, 2647, 2716, 2786, 2856, 2925, 2995]
+cooldown = 60.0
+mp = 200
+[skills.fire_wall]           # each of its hits does a fifth of this. MEASURED
+ratio = 220.0
+levels = [6500, 7380, 8265, 9310, 10195, 10840, 11315, 11960, 12605, 13245, 13890, 14370, 14850, 15325, 15805, 16285, 16760, 17240, 17720, 18195, 18675, 19155, 19635, 20110, 20590]
+hits = 5
+cooldown = 60.0
+mp = 200
+[skills.delayed_explosion]
+ratio = 189.0
+levels = [1116, 1268, 1420, 1600, 1752, 1862, 1944, 2055, 2165, 2276, 2387, 2469, 2551, 2633, 2715, 2798, 2880, 2962, 3044, 3127, 3209, 3291, 3373, 3455, 3538]
+cooldown = 30.0
+cooldown_10 = -10.0
+mp = 200
+mp_5 = -400.0                # the level 20 tooltip only says it restores 200
+[skills.glacial_smite]       # MEASURED at level 20: 1.3% less, 4 casts
+ratio = 250.0
+levels = [1477, 1678, 1878, 2116, 2317, 2463, 2572, 2718, 2865, 3011, 3157, 3266, 3375, 3483, 3592, 3701, 3810, 3918, 4027, 4136, 4245, 4353, 4462, 4571, 4680]
+cooldown = 90.0
+cooldown_10 = -30.0
+mp = 200
+[skills.divine_burst]        # never logged. Fits the level 10 tooltip, 13052-13232
+ratio = 193.05
+levels = [1140, 1295, 1450, 1634, 1789, 1902, 1986, 2099, 2212, 2325, 2438, 2522, 2606, 2690, 2774, 2858, 2942, 3026, 3110, 3194, 3277, 3361, 3445, 3529, 3613]
+cooldown = 60.0
+mp = 200
+[skills.steel_barrier]       # no damage; only costs casting time
+cooldown = 60.0
+cooldown_20 = -15.0
+[skills.arctic_armor]        # the same. Its x1.5 on Absorb Essence from level 10 is left out
+cooldown = 90.0
+cooldown_per_level = -1.0
+
+[skills.winters_illusion]    # follows Winter's Shackles with specialisation 4, at its level
+ratio = 646.25
+levels = [1226, 1647, 2166, 2782, 3300, 3819, 4337, 4856, 5472, 5990, 6368, 6649, 7027, 7406, 7784, 8162, 8443, 8724, 9005, 9286, 9567, 9848, 10129, 10411, 10692, 10973, 11254, 11535, 11816, 12097, 12378, 12660, 12941, 13222, 13503, 13784, 14065, 14346, 14627, 14908]
+mp = 200                     # from the page; no tooltip seen that shows it
+[skills.ice_chain]
+ratio = 92.5
+levels = [79, 120, 160, 200, 260, 335, 423, 497, 571, 645, 720, 808, 882, 936, 976, 1030, 1085, 1139, 1193, 1233, 1273, 1313, 1354, 1394, 1434, 1474, 1515, 1555, 1595, 1635, 1676, 1716, 1756, 1796, 1837, 1877, 1917, 1957, 1998, 2038]
+mp = 120
+[skills.cold_wave]           # MEASURED at level 14: 0.5% more
+ratio = 103.0
+levels = [86, 130, 175, 220, 287, 370, 468, 551, 633, 716, 799, 897, 979, 1040, 1084, 1145, 1205, 1265, 1325, 1370, 1415, 1460, 1505, 1549, 1594, 1639, 1684, 1729, 1773, 1818, 1863, 1908, 1953, 1997, 2042, 2087, 2132, 2177, 2221, 2266]
+mp = 120
+[skills.assault_bombardment] # MEASURED at level 20: 1% less, 2 casts
+ratio = 150.0
+levels = [886, 1006, 1127, 1270, 1390, 1478, 1543, 1631, 1719, 1806, 1894, 1959, 2025, 2090, 2155, 2220, 2286, 2351, 2416, 2481, 2547, 2612, 2677, 2742, 2808]
+cooldown = 120.0
+
+# Damage that other hits set off. interval = shortest time between two of them.
+# share = part of its skill's whole tooltip damage, tick = the same for each second of the burn. They fit the level 20
+# tooltips to the digit (Blaze: level 17); that they hold at other levels is INFERRED, except Cold Storm's tick, which the page lists.
+[procs.blaze_delayed]
+share = 0.5
+[procs.embers]               # Fire Wall, from level 5. The burn is there from level 1
+share = 0.48
+interval = 0.57              # MEASURED: 0.5 plus the 0.1 to 0.2 s until it lands. 14 runs of 2026-12-22
+duration = 10.0
+duration_20 = 10.0
+tick = 0.05
+[procs.frostbite]            # Cold Storm, the same
+share = 0.45
+interval = 0.57              # MEASURED: 0.5 plus the 0.1 to 0.2 s until it lands. 14 runs of 2026-12-22
+duration = 10.0
+duration_20 = 10.0
+tick = 0.05
+[procs.fire_mark]
+ratio = 55.0
+levels = [32, 56, 80, 104, 140, 184, 236, 280, 325, 369, 401, 433, 465, 489, 521, 553, 586, 618, 642, 674, 706, 730, 754, 778, 802, 826, 850, 874, 898, 921, 945, 969, 993, 1017, 1041, 1065, 1089, 1113, 1137, 1161]
+interval = 1.0
+chance = 0.20
+duration = 5.0
+[procs.grace]
+ratio = 27.0
+levels = [159, 181, 202, 228, 250, 266, 277, 293, 309, 325, 341, 352, 364, 376, 387, 399, 411, 423, 434, 446, 458, 470, 481, 493, 505, 517, 528, 540, 552, 564, 575, 587, 599, 611, 622, 634, 646, 658, 669, 681]
+interval = 1.0
+chance = 0.50
+[procs.cold_snap]
+ratio = 23.0
+levels = [43, 58, 77, 99, 117, 135, 154, 172, 194, 213, 226, 236, 250, 263, 277, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530]
+interval = 1.0
+chance = 0.50
+[procs.vitality]
+ratio = 39.0
+levels = [261, 293, 330, 361, 384, 401, 424, 446, 469, 492, 509, 526, 543, 560, 577, 594, 611, 628, 645, 662, 679, 696, 713, 730, 747, 764, 780, 797, 814, 831, 848, 865, 882, 899, 916, 933, 950, 967, 984, 1001]
+interval = 1.0
+min_target_hp = 70.0         # at level 1
+min_target_hp_per_level = -1.0
+[procs.frost_burst]          # opens Frost Burst
+interval = 1.0
+chance = 0.07
+duration = 3.0
+[procs.hellfire_burn]        # Hellfire 2: part of both hits together. 24 ticks logged
+duration = 10.0
+tick = 0.0502                # from the tooltip, 1567 to 4765. INFERRED for other levels

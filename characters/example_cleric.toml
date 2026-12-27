@@ -1,0 +1,68 @@
+# A made-up character that shows the format. Copy this file, rename it and fill in your own numbers.
+# Your copy stays out of Git: only files named example_* are part of the project.
+name = "Example Cleric"
+class = "cleric"
+
+# From the stat screen, without buffs or scrolls.
+[stats]
+critical_hit = 1200.0
+crit_damage_boost = 20.0
+double = 10.0
+perfect = 10.0
+multi_hit = 15.0
+cooldown_reduction = 10.0
+combat_speed = 15.0
+attack = 2500.0
+gear_attack = 1700.0         # every Attack line on your gear, manastones included
+attack_increase = 15.0
+pve_attack = 250.0
+front_attack = 10.0
+weapon_damage_boost = 10.0
+power_shard_damage_boost = 100.0
+damage_boost = 10.0
+pve_damage_boost = 15.0
+max_mp = 4800.0
+mp_regen = 150.0
+mp_cost_reduction = 5.0
+boss_attack = 20.0
+boss_damage_boost = 0.0
+penetration = 1500.0
+back_attack = 10.0
+front_critical_hit = 0.0
+back_critical_hit = 100.0
+
+[levels]
+earths_retribution = 20      # also Thunder and Lightning, Discharge
+judgment_thunder = 20        # also Divine Punishment
+bolt = 20
+chain_of_torment = 20
+debilitating_mark = 20
+condemnation = 20
+divine_aura = 20
+healing_light = 20
+radiant_recovery = 20
+light_of_regeneration = 20
+# Passives
+empyrean_lords_grace = 10
+earths_grace = 10
+radiant_benediction = 10
+
+[stigmas]
+prayer_of_amplification = 20
+earth_punishment = 20
+noble_aura = 5
+yustiels_power = 5
+power_burst = 20
+other = 1                    # Summon Resurrection
+
+[specs]
+earths_retribution = [2, 4]
+judgment_thunder = [2, 4]
+bolt = [3, 4]
+chain_of_torment = [3, 4]
+debilitating_mark = [1, 3]
+condemnation = [2, 4]
+divine_aura = [3, 4]
+healing_light = [1, 4]
+radiant_recovery = [2, 3]
+light_of_regeneration = [2, 4]

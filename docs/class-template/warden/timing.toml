@@ -1,0 +1,25 @@
+# Seconds from one cast to the next, by previous skill, at reference_speed. All of these are guesses.
+reference_speed = 150.0          # Combat Speed as 100 + the stat screen
+jitter = 0.05                    # how much each pause varies, as a share of it
+
+[gap.slash]
+default = 0.2                    # before any other skill
+chain = 0.5                      # before the next step of the main chain
+[gap.backhand]
+default = 0.2
+chain = 0.5
+[gap.crusher]
+default = 0.5
+chain = 0.7
+[gap.war_cry]
+default = 0.4
+[gap.shield_wall]
+default = 0.4
+
+[delay]                          # seconds from the cast to what it does
+slash = 0.15
+crusher = 0.3
+self_buff = 0.05
+
+[cast_part]                      # how much of a delay is casting, which Combat Speed shortens
+crusher = 0.3

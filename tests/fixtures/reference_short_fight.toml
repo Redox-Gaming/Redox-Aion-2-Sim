@@ -1,0 +1,78 @@
+# Frozen for the tests. These stats were on the stat screen when the damage the tests check against was seen in game.
+name = "Reference, short fight"
+
+# From the stat screen with no buffs or scrolls (2026-12-22, before the 12-23 patch).
+[stats]
+critical_hit = 1785.0
+crit_damage_boost = 17.7     # %
+double = 29.2                # %
+perfect = 21.1               # %
+multi_hit = 23.9             # %
+cooldown_reduction = 19.1    # %
+combat_speed = 50.3          # %
+attack = 5605.0
+gear_attack = 3276.0         # every Attack line on your gear, manastones included
+attack_increase = 36.9       # %: Destruction 126, Might 180, and 6.3 on gear
+pve_attack = 324.0
+front_attack = 34.0
+weapon_damage_boost = 32.0   # %
+power_shard_damage_boost = 137.0
+damage_boost = 48.2          # %, the general one
+pve_damage_boost = 77.3      # %
+max_mp = 4883.0
+mp_regen = 175.0             # in combat
+mp_cost_reduction = 15.7     # %
+boss_attack = 122.0          # these two count only against a boss
+boss_damage_boost = 9.0      # %
+
+[consumables]
+combat_speed_scroll = 15.0     # Superior Courage
+battle_enhance_scroll = true   # +10% damage boost, worth 4 to 4.5%
+power_shard = 10               # %: 0, 5 or 10. +10% gear Attack on direct hits, about +8% damage. Not in the log
+benediction_scroll = true      # +200 max MP
+roasted_fogus = true           # +25 attack, about 0.4%
+holiday_blessing = false       # +25 PvE attack, about 0.4%
+
+# Skill and passive levels as the game shows them, bonuses included, 1 to 40. 0 = not learned.
+[levels]
+flame_arrow = 20               # also Burst and Pyroclasm
+firestorm = 16
+bittercold_wind = 20
+blaze = 17
+winters_shackles = 20          # also Winter's Illusion
+wish = 20
+hellfire = 20
+frost = 8
+frost_burst = 14
+ice_chain = 14                 # also Cold Wave
+# Passives. The stats above already include them; their levels set what they do in a fight.
+fire_mark = 14
+cold_snap = 17
+robe_of_flame = 28
+grace = 15                     # Grace of Enhancement
+vitality = 18                  # Vitality Evaporation
+absorb_essence = 11
+robe_of_earth = 16
+
+# Up to 6, with their level, 1 to 25. Known: element_enhancement, cold_storm, fire_wall, delayed_explosion, glacial_smite,
+# assault_bombardment, steel_barrier, arctic_armor. Any others do not matter; count them with other = 1.
+[stigmas]
+element_enhancement = 20
+cold_storm = 20
+fire_wall = 20
+delayed_explosion = 20
+assault_bombardment = 20
+
+# Specialisations (1 to 5) per skill, numbered as in the game. 1, 2 and 3 open at skill level 8, 4 at 12, 5 at 16.
+# Level 8 has room for one, level 12 for two and level 20 for three.
+[specs]
+flame_arrow = [3, 4, 5]        # also Burst and Pyroclasm
+firestorm = [4, 5]
+bittercold_wind = [1, 2, 4]
+blaze = [3, 5]
+winters_shackles = [3, 4, 5]   # 4 adds the skill winters_illusion. Immobile without 1
+wish = [2, 4, 5]
+hellfire = [1, 4, 5]           # immobile, always Multi-Hits: 4.6% more damage if you can stand still
+frost = [3]
+frost_burst = [1, 2]
+ice_chain = [2, 4]

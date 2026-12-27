@@ -1,0 +1,21 @@
+# The rest of a party, for what a support's buffs are worth to it (--party).
+# Damage of each class next to the others, from notmeter.com, Global, 2026-12-23 to 26: 100 is a usual damage dealer.
+# dps, templar, chanter, cleric: "Dungeon rankings", medians compared within the same boss list and 25,000 of Combat Power, 175,000 to 375,000,
+#   36 such groups with 65,000 Chanters and 75,000 Clerics (Ludra, Dramata's Nest and Cradle of Nihility, normal and hard). A damage dealer does
+#   1.17 times a Chanter's damage (1.03 to 1.27) and 1.56 times a Cleric's (1.38 to 1.71). Without the groups it looks like up to 1.65 and 2.2, only
+#   because supports there have less Combat Power.
+# The six damage classes among themselves: "Class Performance", 200,000 and up, the median player.
+# These are real fights, so everybody's damage has buffs in it.
+default = ["templar", "dps", "dps", "dps"]
+
+[damage]
+dps = 100.0                    # the six below, each counted by how many play it
+brawler = 127.6
+sorcerer = 104.6
+spiritmaster = 102.4
+ranger = 98.2
+gladiator = 96.1
+assassin = 95.6
+templar = 99.7
+chanter = 85.5
+cleric = 64.1

@@ -1,0 +1,6 @@
+name: Warden
+class: warden
+priority:
+war_cry
+crusher
+slash_chain

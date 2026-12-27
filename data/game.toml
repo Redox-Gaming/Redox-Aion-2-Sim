@@ -1,0 +1,25 @@
+# Rules of the game that are the same for every class and every character. MEASURED, FITTED and INFERRED say how sure each is;
+# nearly all of it was measured on one Sorcerer.
+
+crit_cap = 50.0
+crit_base = 1.5
+summon_crit_base = 1.2
+double_multiplier = 2.0
+perfect_on_top = 1.05        # a Perfect does this times the damage of your highest Attack roll. FITS two Sorcerers, 1.057 (rolls of 955 to 1,038) and 1.072 to 1.075 (948 to 1,121), and a Cleric, 1.070 (428 to 533)
+perfect_multiplier = 1.057   # the same, on the average hit, for characters without min_attack and max_attack. MEASURED 1.0565 on one Sorcerer
+multi_hit_hidden = 20.0      # MEASURED 19 to 20 points above the stat screen. Cause unknown
+multi_hit_each = 1.05        # each extra hit multiplies by this: 5, 10.3, 15.8, 21.6%. MEASURED 5.3, 10.6, 15.9, 21.3
+multi_hit_again = 0.75       # chance of one more extra hit, up to 4. MEASURED 0.74, 0.73, 0.74 (6,618 hits)
+parried_multiplier = 0.44    # MEASURED, 3 parried hits of a Cleric on a boss: 0.43, 0.43, 0.45
+parry_cap = 80.0             # %, player tests (timesaver.gg)
+food = 100.0                 # Accuracy or Critical Hit
+snapshot_delay = 0.2         # when summons and projectiles read your buffs
+battle_enhance_boost = 10.0  # points of damage boost, tooltip; fits the log
+benediction_mp = 200.0
+power_shard = 10.0           # % when a character file only says true; tooltip. Your Power Shard Damage Boost adds 1 per 100. MEASURED: direct hits only
+target_defense_attack = 275.0 # FITTED on the dummy: Attack lost there. A Sorcerer with 5605 Attack asks for 270 to 285, a Cleric with 2253 for 280, so it is a fixed amount and not a share
+dummy_defense = 1400.0       # INFERRED, 1240 to 1540: with 700 Penetration a Sorcerer lost 69 (54 to 84) more damage points a hit than with 1700. By (Defense - Penetration) / 10
+roasted_fogus_attack = 25.0  # tooltip; about +0.4%, never measured
+holiday_blessing_attack = 25.0 # the same
+dummy_hp = 26599.0           # the training dummy: drops to 1 HP, then refills
+dummy_refill_every = 0.5     # MEASURED: seconds between the moments an empty dummy refills

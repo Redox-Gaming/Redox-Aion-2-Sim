@@ -1,0 +1,15 @@
+[package]
+name = "aion2-sim"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+description = "Offline damage and rotation simulator for Aion 2"
+repository = "https://github.com/Redox-Gaming/Redox-Aion-2-Sim"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+
+[profile.release]
+debug = false

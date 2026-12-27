@@ -1,0 +1,57 @@
+name: Double Hellfire guide
+# Hellfire, two resets, Hellfire, all inside Overheated's 7 s.
+# A reset is a Firestorm or Wish; each takes 10 s off Hellfire. While Overheated is up, Hellfire's
+# cooldown minus Overheated's time left shows how many have landed: about 17 none, 7 one, -3 two.
+
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
+opener:
+delayed_explosion
+fire_wall
+cold_storm
+hellfire
+
+priority:
+# First in the macro, which is held down, so it also goes out before Delayed Explosion and the
+# second Hellfire when it is ready. Worth 1.3% over leaving it below the hand-pressed skills.
+element_enhancement
+
+# ---- by hand ----
+# Second Hellfire. Delayed Explosion goes first, pressed while the second reset is still in the
+# air, as long as both still fit (about 1.4 s; the guide says 3 s, to leave room for error).
+delayed_explosion if overheated.remains > 1.5 and hellfire.cooldown < 0.6
+delayed_explosion if overheated.remains > 1.5 and hellfire.cooldown < 10.6 and firestorm.cooldown > 3.4
+# Hold the Hellfire if Delayed Explosion comes back in time.
+hellfire if overheated.remains > 0.8 and (delayed_explosion.cooldown <= 0 or delayed_explosion.cooldown > overheated.remains - 1.5)
+
+# Wish in a combo: with one Firestorm in it is the second reset. With two in, or the second one
+# in the air, hold it until after the Hellfire.
+wish if overheated.up and hellfire.cooldown > 1 and hellfire.cooldown < overheated.remains + 8 and firestorm.cooldown < 3.4
+# Outside a combo, Delayed Explosion goes out just before Wish, which brings it back in time
+# (14 of 17 real chances).
+delayed_explosion if not overheated.up and wish.cooldown < 1.5
+# Same reset, without waiting for the first Firestorm to land (18 of 33 real openers).
+wish if overheated.up and hellfire.cooldown > overheated.remains + 12 and firestorm.cooldown > 3.3
+# Wish between combos: at once.
+wish if not overheated.up
+
+# First Hellfire: only when two resets will fit, so Firestorm must be about to come back, or
+# Wish be close. Delayed Explosion goes on this one too if Wish will bring it back in time.
+delayed_explosion if not overheated.up and hellfire.cooldown < 0.6 and wish.cooldown < 4
+hellfire if not overheated.up and (firestorm.cooldown < 1.5 or wish.cooldown < 4)
+
+# Between combos, or in a double Firestorm combo straight after the first Firestorm, if there is
+# time to finish before the second is ready.
+fire_wall if not overheated.up
+fire_wall if overheated.up and firestorm.cooldown > 1.2 and (hellfire.cooldown > overheated.remains + 12 or hellfire.cooldown > overheated.remains + 2 and firestorm.cooldown < 3.4) and wish.cooldown > firestorm.cooldown
+cold_storm if not overheated.up
+cold_storm if overheated.up and firestorm.cooldown > 0.5 and (hellfire.cooldown > overheated.remains + 12 or hellfire.cooldown > overheated.remains + 2 and firestorm.cooldown < 3.4) and wish.cooldown > firestorm.cooldown
+
+# ---- macro, after Element Enhancement (at the top) ----
+winters_shackles
+bittercold_wind
+blaze
+firestorm
+winters_illusion     # Higher up it costs more than it gives
+flame_arrow_chain

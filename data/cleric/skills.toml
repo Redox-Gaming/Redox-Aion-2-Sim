@@ -1,0 +1,167 @@
+# The Cleric's numbers, after the 2026-12-23 patch. After a patch, edit this file. The program has its own copy inside: build it again, or add --data data.
+# ratio (in %), levels, cooldowns and MP come from shugo.gg, game data that already has that patch. What it does not show, the burns and
+# the ratio of Divine Aura, is worked out from tooltips (TOOLTIP).
+# LOG = one Cleric in three boss fights of 2026-12-21, with a party: 766 hits. Compared with each other, the skills'
+# damage agrees with these numbers to about 4%. How big all of it is together was not checked: that needs a pull on the dummy.
+
+[buffs]
+discharge_chance = 0.5        # MEASURED: 909 of 1,833 in 34 fights of top Clerics on NotMeter, the same with and without specialisation 2
+divine_aura_lasts = 5.0
+earths_blessing_lasts = 10.0
+noble_aura_every = 2.05       # MEASURED: with your next hit once 2 s are over
+
+# Grows with a level: first at level 1, more for each one after it. From the values at levels 1 and 40.
+[per_level]
+radiant_element = { of = "radiant_benediction", first = 0.3, more = 0.3 }
+half_of_lords_grace_crit = { of = "empyrean_lords_grace", first = 50.0, more = 2.5 }
+half_of_lords_grace_double = { of = "empyrean_lords_grace", first = 0.1, more = 0.1 }
+light_of_protection_boost = { of = "light_of_protection", first = 5.5, more = 0.5 } # 5.5% at level 1 and 15% at level 20, both from its text
+half_of_earths_grace = { of = "earths_grace", first = 5.25, more = 0.25 }
+
+[skills.earths_retribution]
+ratio = 73.64
+levels = [63, 92, 121, 149, 192, 247, 312, 366, 420, 474, 528, 593, 647, 687, 716, 756, 796, 835, 875, 904, 932, 961, 990, 1019, 1047, 1076, 1105, 1134, 1162, 1191, 1220, 1248, 1277, 1306, 1335, 1363, 1392, 1421, 1449, 1478]
+mp = -110
+
+[skills.thunder_and_lightning]
+ratio = 78.44
+levels = [66, 96, 127, 157, 203, 261, 330, 388, 446, 503, 561, 630, 688, 730, 761, 803, 846, 888, 930, 961, 992, 1022, 1053, 1083, 1114, 1145, 1175, 1206, 1236, 1267, 1298, 1328, 1359, 1389, 1420, 1451, 1481, 1512, 1542, 1573]
+mp = -110
+
+[skills.discharge]
+ratio = 308.97
+levels = [187, 307, 428, 548, 729, 956, 1229, 1457, 1684, 1911, 2138, 2411, 2638, 2805, 2926, 3093, 3259, 3426, 3593, 3714, 3834, 3955, 4075, 4196, 4316, 4437, 4557, 4678, 4798, 4919, 5039, 5160, 5280, 5401, 5521, 5642, 5762, 5883, 6003, 6124]
+mp = -150
+
+[skills.judgment_thunder]
+ratio = 131.67
+levels = [94, 145, 196, 248, 325, 421, 538, 635, 732, 828, 925, 1042, 1138, 1210, 1261, 1332, 1403, 1474, 1545, 1597, 1648, 1699, 1751, 1802, 1853, 1905, 1956, 2007, 2059, 2110, 2162, 2213, 2264, 2316, 2367, 2418, 2470, 2521, 2572, 2624]
+mp = 120
+
+[skills.divine_punishment]
+ratio = 140.08
+levels = [98, 153, 207, 262, 344, 447, 571, 674, 777, 880, 983, 1107, 1210, 1285, 1340, 1415, 1491, 1567, 1642, 1697, 1752, 1806, 1861, 1916, 1970, 2025, 2079, 2134, 2189, 2243, 2298, 2353, 2407, 2462, 2517, 2571, 2626, 2680, 2735, 2790]
+mp = 120
+
+[skills.bolt]
+ratio = 432.43
+levels = [1303, 1686, 2004, 2322, 2639, 2957, 3340, 3658, 3891, 4060, 4294, 4527, 4761, 4994, 5163, 5331, 5500, 5669, 5837, 6006, 6175, 6343, 6512, 6681, 6849, 7018, 7186, 7355, 7524, 7692, 7861, 8030, 8198, 8367, 8536, 8704, 8873, 9042, 9210, 9379]
+times = 3.0                  # fully charged. The tooltip's top is 3 times its bottom; fits 12 casts
+cooldown = 45.0
+mp = 300
+charge = 1.5                 # INFERRED: 1.05 to 1.15 s at 100% speed with +30% skill speed; the same as Hellfire
+
+[skills.bolt_1]              # let go at charge level 1. Shares Bolt's damage numbers, level and cooldown
+times = 1.4                  # MEASURED 1.39 and 1.43, 2 casts. The tooltip does not give it
+cooldown = 45.0
+mp = 300
+charge = 0.5                 # INFERRED: a third of the full charge
+[skills.bolt_2]              # charge level 2
+times = 2.1                  # MEASURED 2.03 and 2.13, 2 casts
+cooldown = 45.0
+mp = 300
+charge = 1.0
+[skills.chain_of_torment]
+ratio = 151.8
+levels = [138, 198, 257, 346, 457, 592, 703, 815, 926, 1038, 1172, 1284, 1366, 1425, 1507, 1589, 1671, 1753, 1812, 1871, 1930, 1990, 2049, 2108, 2167, 2226, 2286, 2345, 2404, 2463, 2522, 2582, 2641, 2700, 2759, 2818, 2878, 2937, 2996, 3055]
+cooldown = 20.0
+mp = 150
+
+[skills.debilitating_mark]
+ratio = 113.3
+levels = [59, 103, 147, 192, 258, 341, 441, 525, 608, 691, 774, 875, 958, 1019, 1063, 1125, 1186, 1247, 1308, 1352, 1396, 1441, 1485, 1529, 1573, 1617, 1662, 1706, 1750, 1794, 1838, 1883, 1927, 1971, 2015, 2059, 2103, 2148, 2192, 2236]
+cooldown = 10.0
+mp = 100
+
+[skills.condemnation]
+ratio = 294.78
+levels = [499, 672, 888, 1149, 1366, 1582, 1799, 2016, 2277, 2493, 2653, 2767, 2927, 3086, 3245, 3404, 3519, 3634, 3749, 3864, 3979, 4094, 4209, 4324, 4439, 4554, 4669, 4784, 4899, 5014, 5129, 5244, 5359, 5474, 5589, 5703, 5818, 5933, 6048, 6163]
+cooldown = 3.0
+
+[skills.divine_aura]         # five hits. TOOLTIP: 137.6% of Attack a hit, and the number of the level
+ratio = 688.0
+levels = [3150, 4490, 5835, 7845, 10375, 13425, 15955, 18485, 21015, 23545, 26590, 29120, 30980, 32325, 34185, 36040, 37900, 39760, 41105, 42445, 43790, 45130, 46475, 47815, 49160, 50500, 51845, 53185, 54530, 55870, 57215, 58555, 59900, 61240, 62585, 63930, 65270, 66615, 67955, 69300]
+hits = 5                      # each hit does a fifth of it, however many there are. MEASURED to 5%; whether each loses a fifth of the defense or all of it is open
+cooldown = 30.0
+
+[skills.prayer_of_amplification]
+duration = [10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5] # 10 and 22.5 published, 20 at level 20 logged; the rest as for the Sorcerer's Element Enhancement
+cooldown = 60.0
+
+[skills.earth_punishment]
+ratio = 221.0
+levels = [1186, 1349, 1511, 1707, 1869, 1989, 2075, 2194, 2313, 2433, 2552, 2638, 2724, 2811, 2897, 2983, 3069, 3155, 3242, 3328, 3414, 3500, 3586, 3673, 3759]
+cooldown = 30.0
+mp = 200
+
+[skills.noble_aura]          # contains the +50% PvE of 2026-12-23: older logs show two thirds of it
+ratio = 145.53
+levels = [780, 888, 995, 1124, 1230, 1310, 1367, 1445, 1523, 1602, 1680, 1737, 1794, 1851, 1907, 1964, 2021, 2078, 2135, 2192, 2247, 2304, 2361, 2418, 2475]
+cooldown = 60.0
+
+[skills.power_burst]
+ratio = 215.0
+levels = [1154, 1312, 1470, 1660, 1818, 1935, 2018, 2134, 2251, 2367, 2483, 2567, 2650, 2734, 2818, 2902, 2986, 3070, 3154, 3237, 3321, 3405, 3489, 3573, 3657]
+cooldown = 60.0
+mp = 200
+
+[skills.voice_of_doom]
+ratio = 205.0
+levels = [1100, 1251, 1402, 1583, 1734, 1845, 1924, 2035, 2146, 2257, 2367, 2447, 2527, 2607, 2687, 2767, 2847, 2927, 3007, 3087, 3167, 3247, 3327, 3407, 3487]
+cooldown = 60.0
+mp = 200
+
+[skills.root]
+ratio = 175.0
+levels = [939, 1068, 1197, 1351, 1480, 1575, 1643, 1737, 1832, 1926, 2021, 2089, 2157, 2226, 2294, 2362, 2430, 2499, 2567, 2635, 2703, 2772, 2840, 2908, 2976]
+cooldown = 60.0
+mp = 200
+
+[skills.assault_mark]
+ratio = 166.0
+levels = [891, 1013, 1135, 1282, 1404, 1494, 1558, 1648, 1738, 1827, 1917, 1982, 2046, 2111, 2176, 2241, 2305, 2370, 2435, 2499, 2564, 2629, 2694, 2758, 2823]
+cooldown = 120.0
+
+[skills.healing_light]
+cooldown = 6.0
+mp = 50
+
+[skills.radiant_recovery]
+cooldown = 12.0
+
+[skills.light_of_regeneration]
+cooldown = 30.0
+
+[skills.yustiels_power]
+cooldown = 60.0
+
+[skills.absolution]
+cooldown = 90.0
+
+[skills.benevolence]
+cooldown = 90.0
+
+[skills.salvation]
+cooldown = 150.0
+
+[skills.light_of_protection]
+cooldown = 5.0
+
+# share_of: tick = part of the skill's whole tooltip damage that one tick does.
+[procs.chain_of_torment_burn]
+tick = 0.125                 # TOOLTIP: 1,116 a tick, 8,931 for the highest hit. Fits the log
+duration = 10.0
+[procs.debilitating_mark_burn]
+tick = 0.1252                # TOOLTIP: 827 and 6,605
+duration = 10.0
+[procs.earth_punishment_burn]
+tick = 0.1                   # TOOLTIP: 843 and 8,437. From level 5 it ticks twice as often, each tick as strong as before (LOG)
+duration = 10.0
+duration_20 = 10.0
+[procs.voice_of_doom_burn]
+tick = 0.13                  # TOOLTIP: 759 and 5,839. Never logged
+duration = 20.0
+[procs.empyrean_lords_grace]
+ratio = 63.0
+levels = [106, 143, 189, 245, 292, 338, 384, 430, 486, 532, 567, 591, 625, 659, 693, 727, 752, 776, 801, 825, 850, 875, 899, 924, 948, 973, 997, 1022, 1047, 1071, 1096, 1120, 1145, 1169, 1194, 1219, 1243, 1268, 1292, 1317]
+interval = 1.0
