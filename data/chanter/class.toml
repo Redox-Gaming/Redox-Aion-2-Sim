@@ -1,5 +1,5 @@
 # What the Chanter consists of. Its numbers are in skills.toml and timing.toml next to this file.
-# The words are explained in docs/ADDING_A_CLASS.md. A Chanter needs no code of its own.
+# The words are explained in docs/ADDING_A_CLASS.md.
 # Left out: Crushing Blow (only a fan site has it; no key casts it and Impactful Crush's tooltip shows no chain), Gust Rampage (needs one in Stagger), Raging Spell (needs one in Stagger or stunned), Tremor Crush and Surging Strike (only after a
 # dodge or in flight), Defiance and Crushing Strike. Heat Wave Blow after a block is left out too; Rushing Smash 3 can still light it.
 

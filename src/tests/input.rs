@@ -3,7 +3,7 @@ use super::{parse, parse_casts, fixture, load, rotation, with, BARE, FULL};
 use crate::compare::{unmet, compare, notes, one_fight, replay, Settings};
 use crate::config::{GameData, Model};
 use crate::rotation::Rotation;
-use crate::classes::sorcerer::{self, skill};
+use crate::tests::sorcerer::{self, skill};
 
 fn refused(text: &str) -> String {
     parse("t", text).err().unwrap_or_else(|| panic!("accepted: {text}"))

@@ -6,9 +6,9 @@
 //! so a change shows whoever it concerns. Everything goes in as the text of the files a player writes and comes out by name.
 //! Fails if a skill, damage source, buff, specialisation or level was never used, so nothing new can stay untested.
 use aion2_sim::class::{Class, Skill};
-use aion2_sim::classes::sorcerer;
 use aion2_sim::config::{Character, GameData, Model};
 use aion2_sim::engine::{Options, Outcome, Rng, Sim};
+use aion2_sim::library::Library;
 use aion2_sim::rotation;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -250,7 +250,7 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let value = |k: &str| a.iter().position(|x| x == k).map(|i| a[i + 1].parse::<usize>().expect("a number"));
     let (n, only) = (value("-n").unwrap_or(1500), value("--only"));
-    let class = sorcerer::class();
+    let class = Library::built_in().class("sorcerer").unwrap();
     let data: Vec<(&str, GameData)> = DATA.iter().map(|(name, g, s, t)| (*name, GameData::parse(class, g, s, t).unwrap())).collect();
     let fixed = casts(class);
     let mut seen = Seen::default();

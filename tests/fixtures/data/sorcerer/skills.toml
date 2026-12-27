@@ -11,7 +11,6 @@
 [buffs]
 ee_element = 20.0            # Element Enhancement: Fire and Water Boost, points
 ee_element_20 = 10.0
-ee_passives = 1.5            # times Robe of Flame from level 10, and Grace of Enhancement from level 15
 wish_attack = 10.0           # % Attack, tooltip. Wish 2 gives it twice. Seen at level 20 only; taken as the same at every level
 wish_element = 10.0          # Wish buff tooltip: +10% all Element Boost. The same
 wish_speed = 10.0
@@ -33,15 +32,16 @@ fire_wall_hits_15 = 6.0      # 15 hits in 5 s, MEASURED at level 20
 assault_duration = 5.0       # Assault Bombardment, from level 5
 assault_attack = 20.0
 
-# Passives. The stat screen already has what they give all the time, so these only count when a fight changes them.
-[passives]
-robe_of_flame_pve = 1.0      # points of PvE Damage Boost per level
-robe_of_flame_double = 0.2   # points of Double per level
-grace_pve = 20.0             # at every level; lost below 25% MP
-robe_of_earth_crit = 105.0   # Critical Hit at level 1; lost below 50% MP
-robe_of_earth_crit_per_level = 5.0
-absorb_essence_mp = 25.0     # MP at level 1 for landing a hit, once per second
-absorb_essence_mp_per_level = 5.0
+# Numbers that grow with a level. The stat screen already has what passives give all the time, so these only count when a fight
+# changes them: Element Enhancement makes two of them 1.5 times as strong, so half of each comes on top, and low MP switches two off.
+[per_level]
+half_of_robe_of_flame = { of = "robe_of_flame", first = 0.5, more = 0.5 }        # of 1 point of PvE Damage Boost per level
+half_of_robe_of_flame_double = { of = "robe_of_flame", first = 0.1, more = 0.1 } # of 0.2 points of Double per level
+half_of_grace = { of = "grace", first = 10.0, more = 0.0 }                       # of 20% PvE Damage Boost at every level
+grace_lost = { of = "grace", first = -20.0, more = 0.0 }                         # below 25% MP
+half_of_grace_lost = { of = "grace", first = -10.0, more = 0.0 }
+earth_lost = { of = "robe_of_earth", first = -105.0, more = -5.0 }               # Critical Hit, below 50% MP
+mp_on_hit = { of = "absorb_essence", first = 25.0, more = 5.0 }                  # MP for landing a hit, once per second
 
 [skills.flame_arrow]
 ratio = 63.0

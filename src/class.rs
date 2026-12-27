@@ -1,6 +1,6 @@
 //! What a class consists of: its skills, damage sources, buffs, passives and chains, by name.
 //! Read from data/<class>/class.toml. Numbers are elsewhere, because patches change those and hardly ever this.
-use crate::rules::{AlwaysLine, Damage, Derive, ModDef, ModLine, Names, Need, Num, ProcDef, ProcLine, Stat, StepDef, StepLine, UnlockDef, UnlockLine, VolleyDef, VolleyLine};
+use crate::rules::{AlwaysLine, Damage, ModDef, ModLine, Names, Need, Num, ProcDef, ProcLine, Stat, StepDef, StepLine, UnlockDef, UnlockLine, VolleyDef, VolleyLine};
 use serde::Deserialize;
 use std::marker::PhantomData;
 use std::ops::{Index, IndexMut};
@@ -216,7 +216,6 @@ pub struct Class {
     pub mods: Vec<ModDef>,
     /// The names in timing.toml that the rules use.
     pub delays: Vec<String>,
-    pub derive: Option<Derive>,
 }
 
 // ---- the file ----
@@ -419,7 +418,7 @@ impl Class {
         let procs = f.procs.iter().map(|x| n.proc(x).map_err(|e| at("proc", &x.name, e))).collect::<Result<Vec<_>, _>>()?;
         let mods = f.mods.iter().enumerate().map(|(i, x)| n.modifier(x).map_err(|e| at("[[mods]] number", &(i + 1).to_string(), e))).collect::<Result<Vec<_>, _>>()?;
         let delays = n.delays.take();
-        let c = Class { name: f.name, label: f.label, skills: skills.into(), sources: sources.into(), buffs: buffs.into(), passives: f.passives, chains, procs, mods, delays, derive: None };
+        let c = Class { name: f.name, label: f.label, skills: skills.into(), sources: sources.into(), buffs: buffs.into(), passives: f.passives, chains, procs, mods, delays };
         c.check()?;
         Ok(c)
     }

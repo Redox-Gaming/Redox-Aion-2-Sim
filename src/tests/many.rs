@@ -2,7 +2,7 @@
 use super::{parse, parse_casts, close, load, rotation, FULL};
 use crate::compare::{average, compare, mean, one_fight, replay, sd, Row, Settings, Summary};
 use crate::engine::{Options, Outcome, Sim};
-use crate::classes::sorcerer::skill;
+use crate::tests::sorcerer::skill;
 
 fn few() -> Settings {
     Settings { fights: 50, time: 20.0, vary: 40.0, ..Default::default() }
@@ -44,16 +44,16 @@ fn lengths_spread_evenly() {
 }
 #[test]
 fn gains_and_margins() {
-    let first = Row::new(crate::classes::sorcerer::class(), "a".into(), fights(&[100.0, 200.0, 300.0, 400.0]), None);
+    let first = Row::new(crate::tests::sorcerer::class(), "a".into(), fights(&[100.0, 200.0, 300.0, 400.0]), None);
     assert_eq!((first.dps, first.gain, first.margin), (250.0, None, None));
     // Squares of 150, 50, 50 and 150 over 3, then the root: 129.1 of 250.
     close(first.spread.unwrap(), 100.0 * (50000.0f64 / 3.0).sqrt() / 250.0, 1e-12);
     // Gains of 10, 20, 30 and 40: 25 on average, standard deviation 12.91, over 2 for the four fights.
-    let row = Row::new(crate::classes::sorcerer::class(), "b".into(), fights(&[110.0, 220.0, 330.0, 440.0]), Some(&first));
+    let row = Row::new(crate::tests::sorcerer::class(), "b".into(), fights(&[110.0, 220.0, 330.0, 440.0]), Some(&first));
     close(row.gain.unwrap(), 10.0, 1e-12);
     close(row.margin.unwrap(), 100.0 * 1.96 * (500.0f64 / 3.0).sqrt() / 2.0 / 250.0, 1e-12);
     // The same gain every fight leaves no doubt, however much the fights vary.
-    let row = Row::new(crate::classes::sorcerer::class(), "c".into(), fights(&[90.0, 190.0, 290.0, 390.0]), Some(&first));
+    let row = Row::new(crate::tests::sorcerer::class(), "c".into(), fights(&[90.0, 190.0, 290.0, 390.0]), Some(&first));
     close(row.gain.unwrap(), -4.0, 1e-12);
     assert_eq!(row.margin, Some(0.0));
 }

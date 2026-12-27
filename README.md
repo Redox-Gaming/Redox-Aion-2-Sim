@@ -19,7 +19,7 @@ Supports: the simulator counts your damage and what your buffs add for your grou
 
 Every supported class has a made-up character in `characters/`. They are there to copy and to try the program with, not as builds to follow.
 
-A class is a few data files and needs no programming. [Adding a class](docs/ADDING_A_CLASS.md) says how.
+**Want to help add your class?** Message **reeedox** on Discord. A class is a few data files and needs no programming: [Adding a class](docs/ADDING_A_CLASS.md) says how, and measurements from people who play it help just as much.
 
 ## Start here
 

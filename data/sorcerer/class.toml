@@ -1,5 +1,5 @@
 # What the Sorcerer consists of. Its numbers are in skills.toml and timing.toml next to this file.
-# The order of the lists is the order in which things are printed, and must stay the one in src/classes/sorcerer.rs.
+# The words are explained in docs/ADDING_A_CLASS.md. The order of the lists is the order in which things are printed.
 
 name = "sorcerer"
 label = "Sorcerer"
@@ -641,23 +641,35 @@ then = [{ reset = "frost_burst" }]
 # double, critical_hit, crit_damage, multi_hit, side_boost: added to that stat. hit_times: a multiplier. speed, max_mp: yours.
 # attack: Attack increase in %. boost: joins the damage boosts. element_boost: a pile of its own. taken: the target takes more.
 # The order is the order of adding up, which decides the last digits.
+[[mods]]                       # Robe of Flame and Grace of Enhancement get 1.5 times as strong. The stat screen has them once
+during = "element_enhancement"
+boost = "half_of_robe_of_flame"
+double = "half_of_robe_of_flame_double"
+level = 10
+of = "element_enhancement"
 [[mods]]
 during = "element_enhancement"
-boost = "ee_boost"             # worked out in src/classes/sorcerer.rs: half of what two passives give, once more
+boost = "half_of_grace"
+level = 15
+of = "element_enhancement"
+[[mods]]
+during = "element_enhancement"
 element_boost = "ee_element"
-double = "ee_double"
 [[mods]]
 during = "element_enhancement"
 only = ["grace"]
-hit_times = "ee_grace"
+hit_times = 1.5
+level = 15
+of = "element_enhancement"
 [[mods]]                       # Grace of Enhancement is on the stat screen, but needs 25% MP
 mp_below = 25
-without = "element_enhancement"
 boost = "grace_lost"
 [[mods]]
 mp_below = 25
 during = "element_enhancement"
-boost = "grace_lost_ee"
+boost = "half_of_grace_lost"
+level = 15
+of = "element_enhancement"
 [[mods]]                       # Robe of Earth, the same with 50%
 mp_below = 50
 critical_hit = "earth_lost"

@@ -299,11 +299,11 @@ fn mistakes_in_a_class_file() {
         assert!(e.contains("class.toml") && e.contains(says), "{to}: {e}");
     }
 }
-/// The constants the Sorcerer's rules use are checked against the file when it is read.
+/// The constants the tests use for the Sorcerer are checked against the file when it is read.
 #[test]
-fn the_sorcerer_matches_its_code() {
-    let c = crate::classes::sorcerer::class();
-    assert_eq!(c.skills[crate::classes::sorcerer::skill::Hellfire].label, "Hellfire");
+fn the_sorcerer_matches_its_constants() {
+    let c = crate::tests::sorcerer::class();
+    assert_eq!(c.skills[crate::tests::sorcerer::skill::Hellfire].label, "Hellfire");
     assert_eq!((c.skills.len(), c.sources.len(), c.buffs.len()), (25, 29, 12));
 }
 /// A folder with a class the program does not know, next to one it does.

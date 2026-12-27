@@ -3,7 +3,7 @@ use crate::engine::{Options, Outcome, Sim};
 use crate::library::Library;
 use crate::rotation::{self, Rotation};
 use crate::class::{Skill, Src};
-use crate::classes::sorcerer::{self, buff, skill::*, src};
+use sorcerer::{buff, skill::*, src};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock};
 
@@ -17,6 +17,7 @@ mod many;
 mod party;
 mod rogue;
 mod rules;
+mod sorcerer;
 mod stats;
 
 // Battle Enhance in the damage boost pile.

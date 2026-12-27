@@ -3,7 +3,7 @@
 The goal is a simulator for every class of Aion 2. The most useful help:
 
 - **A number that does not match the game.** Say which skill at which level, what the simulator says, and what you saw: one skill, on the training dummy, without buffs, with your stat screen.
-- **A new class.** [Adding a class](docs/ADDING_A_CLASS.md) has the steps. Partial work helps too: cast times for a class nobody has measured are worth a lot.
+- **A new class.** [Adding a class](docs/ADDING_A_CLASS.md) has the steps. Partial work helps too: cast times for a class nobody has measured are worth a lot. Message **reeedox** on Discord if you want to help with one.
 - **A confusing answer.** If you used the simulator through an AI assistant and it got something wrong, tell us what you asked. `AGENTS.md` is what it reads.
 
 **Not accepted:** anything that plays the game by itself, such as key macros or bots, and anything that reads the game's memory or network traffic. Rotations for the game's own Macro are fine. Please leave out character names.

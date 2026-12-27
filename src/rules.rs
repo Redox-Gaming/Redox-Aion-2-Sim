@@ -2,13 +2,13 @@
 //! character, into what the engine runs: levels and specialisations decided, numbers filled in.
 //!
 //! The list of words is short on purpose. Conditions of a line all have to hold; there is no "or", no nesting and no arithmetic.
-//! What does not fit belongs in the class's own code (`Derive`), and a new word is added only when two classes need it.
+//! No class has code of its own. A new word is added only when two classes need it.
 use crate::class::{Buff, Element, Skill, Src, Table};
 use crate::damage::Hit;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 
-/// Every number of a class by its name: those of its files, and those its code works out.
+/// Every number of a class by its name.
 pub type Numbers = BTreeMap<String, f64>;
 
 /// A number, or the name of one.
@@ -368,14 +368,6 @@ pub enum Damage {
     ShareOf(Skill, f64),
     /// Only lists what the burns of others do.
     Listed,
-}
-
-/// Numbers only the class's own code can work out from a character's levels.
-#[derive(Clone, Copy)]
-pub struct Derive {
-    /// Numbers from the files that it reads.
-    pub reads: &'static [&'static str],
-    pub run: fn(level: &dyn Fn(&str) -> i64, n: &mut Numbers),
 }
 
 /// Looks up the names of one class while its file is read.

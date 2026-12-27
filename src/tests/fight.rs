@@ -3,7 +3,7 @@ use super::{parse, close, load, opt, play, with, BARE, FULL};
 use crate::config::{GameData, Model};
 use crate::engine::{Options, Outcome, Sim};
 use crate::class::{Skill, Src};
-use crate::classes::sorcerer::{self, buff, skill as K, src};
+use crate::tests::sorcerer::{self, buff, skill as K, src};
 
 fn run(text: &str, o: Options) -> Outcome {
     Sim::new(&load(FULL), o, 1).run(&parse("t", text).unwrap())

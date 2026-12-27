@@ -626,20 +626,13 @@ fn check_data(c: &Class, f: &DataFile, t: &TimingFile) -> Result<(), String> {
         }
     }
     // Every name the rules use must be there, and every number must be used, or it was meant for something that does not happen.
-    let mut have = class_numbers(f, &|_| 0);
-    let derive = c.derive.as_ref();
+    let have = class_numbers(f, &|_| 0);
     let given: Vec<String> = f.buffs.keys().chain(f.passives.keys()).chain(f.per_level.keys()).cloned().collect();
-    if let Some(x) = derive.and_then(|d| d.reads.iter().find(|x| !have.contains_key(**x))) {
-        return Err(format!("skills.toml has no {x}"));
-    }
-    if let Some(d) = derive {
-        (d.run)(&|_| 0, &mut have);
-    }
     let used = c.numbers();
     if let Some(x) = used.iter().find(|x| !have.contains_key(**x)) {
         return Err(format!("skills.toml has no {x}"));
     }
-    if let Some(x) = given.iter().find(|x| !used.contains(&x.as_str()) && !derive.is_some_and(|d| d.reads.contains(&x.as_str()))) {
+    if let Some(x) = given.iter().find(|x| !used.contains(&x.as_str())) {
         return Err(format!("skills.toml: nothing uses {x}"));
     }
     for x in c.sources.iter() {
@@ -940,9 +933,6 @@ impl Model {
             notes.push(format!("{} {} has no effect on damage in this simulator", name_of(u.skill), u.line.spec.unwrap_or(0)));
         }
         let mut numbers = class_numbers(f, &level_of);
-        if let Some(d) = &class.derive {
-            (d.run)(&level_of, &mut numbers);
-        }
         unlocks.iter().for_each(|u| u.add_to(&mut numbers));
         // `x` is worth something from this level of the stigma on.
         let from = |s: Skill, least: i64, x: f64| if level(s) >= least { x } else { 0.0 };

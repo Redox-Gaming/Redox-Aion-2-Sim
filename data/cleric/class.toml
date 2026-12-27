@@ -1,5 +1,5 @@
 # What the Cleric consists of. Its numbers are in skills.toml and timing.toml next to this file.
-# The words are explained in docs/ADDING_A_CLASS.md. A Cleric needs no code of its own.
+# The words are explained in docs/ADDING_A_CLASS.md.
 # Left out, because they do no damage or never happen on a dummy: Lightning Strike Scattershot (needs a target in Stagger), Defiance,
 # Blessing of Regeneration, Summon Resurrection.
 

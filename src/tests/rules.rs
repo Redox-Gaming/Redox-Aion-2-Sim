@@ -5,7 +5,7 @@ use crate::config::Model;
 use crate::engine::{Options, Outcome, Sim};
 use crate::rotation::{Rotation, Var};
 use crate::class::{Skill, Src};
-use crate::classes::sorcerer::{self, buff, skill as K, src::*};
+use crate::tests::sorcerer::{self, buff, skill as K, src::*};
 
 type Changes<'a> = &'a [(&'a str, &'a str)];
 

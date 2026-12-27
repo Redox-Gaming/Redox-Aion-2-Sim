@@ -3,8 +3,9 @@ use super::{parse, close, fixture, load, opt, per_hit, play, with, BARE, FULL};
 use crate::compare::{check, check_target, Settings};
 use crate::config::{Character, Hit, Model};
 use crate::engine::{Options, Outcome, Sim};
+use crate::rules::{Mod, Stat};
 use crate::class::{Skill, Src};
-use crate::classes::sorcerer::{self, buff, skill as K, src};
+use crate::tests::sorcerer::{self, buff, skill as K, src};
 
 fn bare(changes: &[(&str, &str)]) -> Model {
     with(BARE, changes).unwrap()
@@ -66,7 +67,15 @@ fn damage_is_what_the_tooltips_say() {
         }
     }
     assert_eq!(m.numbers["vitality.min_target_hp"], 53.0);
-    assert_eq!((m.numbers["mp_on_hit"], m.numbers["ee_boost"], m.numbers["ee_element"]), (75.0, 0.0, 20.0));
+    assert_eq!((m.numbers["mp_on_hit"], m.numbers["ee_element"]), (75.0, 20.0));
+    assert_eq!(enhancement(&m), (0.0, 0.0, 1.0));
+}
+/// What Element Enhancement adds to the damage boosts and to Double, and what it multiplies Grace of Enhancement by.
+fn enhancement(m: &Model) -> (f64, f64, f64) {
+    let r = &m.rules;
+    let on = |v: &[Mod], stat: Stat| v.iter().filter(|x| x.stat == stat && x.during == buff::ElementEnhancement && x.mp_below > 100.0).map(|x| x.x).collect::<Vec<_>>();
+    let grace = src::Grace;
+    (on(&r.reading[grace], Stat::Boost).iter().sum(), on(&r.landing[grace], Stat::Double).iter().sum(), on(&r.scaling[grace], Stat::HitTimes).iter().product())
 }
 #[test]
 fn stigma_bonuses_come_with_levels() {
@@ -74,7 +83,7 @@ fn stigma_bonuses_come_with_levels() {
     // Element Enhancement: Robe of Flame 28 gives half of its 28 points and of 5.6 Double, Grace half of its 20.
     for (level, element, pve, double, grace, lasts) in [(9, 20.0, 0.0, 0.0, 1.0, 14.0), (10, 20.0, 14.0, 2.8, 1.0, 14.5), (15, 20.0, 24.0, 2.8, 1.5, 17.0), (20, 30.0, 24.0, 2.8, 1.5, 20.0)] {
         let m = at(K::ElementEnhancement, level);
-        for (x, want) in [(m.numbers["ee_element"], element), (m.numbers["ee_boost"], pve), (m.numbers["ee_double"], double), (m.numbers["ee_grace"], grace), (m.skills[K::ElementEnhancement].lasts, lasts)] {
+        for (x, want) in [(m.numbers["ee_element"], element), (enhancement(&m).0, pve), (enhancement(&m).1, double), (enhancement(&m).2, grace), (m.skills[K::ElementEnhancement].lasts, lasts)] {
             assert!((x - want).abs() < 1e-9, "level {level}: {x} against {want}");
         }
         let o = play(&m, &[(0.0, K::ElementEnhancement)], 30.0);

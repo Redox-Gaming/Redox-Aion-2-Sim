@@ -1,6 +1,6 @@
 //! Stats that some players have and others do not: each one alone, worked out by hand. Without them nothing may change.
 use super::{close, fixture, opt, play, BARE};
-use crate::classes::sorcerer::{skill as K, src};
+use crate::tests::sorcerer::{skill as K, src};
 use crate::compare::Settings;
 use crate::config::{Character, Model, Target};
 use crate::engine::{Options, Outcome, Sim};

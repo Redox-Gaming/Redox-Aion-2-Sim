@@ -78,12 +78,10 @@ impl Library {
         };
         let class = match own(&format!("{name}/class.toml")) {
             Some(p) => {
-                let mut c = Class::parse(&read_text(&p)?).map_err(|e| in_file(&p, &e))?;
+                let c = Class::parse(&read_text(&p)?).map_err(|e| in_file(&p, &e))?;
                 if c.name != name {
                     return Err(format!("{}: its name is {}, but its folder is {name}", p.display(), c.name));
                 }
-                // What needs code stays with the program.
-                c.derive = built_in.and_then(|x| (x.class)().derive);
                 // It lives as long as the program: there are only a few, and everything points to them.
                 &*Box::leak(Box::new(c))
             }

@@ -1,6 +1,6 @@
 # Adding a class, and changing numbers
 
-A class is three files in `data/<class>/`. No programming is needed: the Cleric and the Chanter are only files. (The Sorcerer still has a little code from before that was possible. Do not copy it.)
+A class is three files in `data/<class>/`. No programming is needed: every class in the program is only files.
 
 | File | Holds |
 |---|---|
