@@ -44,6 +44,15 @@ Then ask things like:
 - "How much do my buffs add for a party?"
 - "Change this rotation so that I press fewer buttons. What does it cost?"
 
+### Updates
+
+The program never goes online, so it cannot tell you about a new version. Two ways to hear of one:
+
+- **Your AI assistant looks for you.** `AGENTS.md` tells it to compare your version with the newest release, say what changed, and ask before it downloads anything. Your characters and rotations come along. You can also just ask: "Is there a newer version?"
+- **GitHub tells you.** With a GitHub account, click **Watch** at the top of [the project page](https://github.com/Redox-Gaming/Redox-Aion-2-Sim), then **Custom**, and tick **Releases**.
+
+To update by hand, unpack the new zip into a new folder and copy your own character and rotation files over.
+
 ## Using it by hand
 
 It is a command-line program, so double-clicking it only flashes a window. Open a terminal in the unpacked folder and run:
