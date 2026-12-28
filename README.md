@@ -55,8 +55,8 @@ Repeat `-r` to compare rotations, and `-c` to compare characters:
     .\aion2-sim.exe run -r rotations/sorcerer/main.txt -r rotations/sorcerer/hellfire_on_cooldown.txt -t 200 --vary 70
 
     Rotation                  Damage       DPS    vs first    margin  spread
-    Main rotation            105.85M      528k           -         -    2.1%
-    Hellfire on cooldown      95.65M      477k      -9.70%    ±0.11%    2.3%
+    Main rotation            106.11M      530k           -         -    2.1%
+    Hellfire on cooldown      96.08M      480k      -9.47%    ±0.10%    2.4%
 
 | Command | What it does |
 |---|---|

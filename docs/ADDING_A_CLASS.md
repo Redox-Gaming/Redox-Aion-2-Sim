@@ -71,7 +71,7 @@ A folder of your own works too. It is laid out like `data/` and only needs the f
 | `end`, `spend` | The buff ends, or loses `by` stacks |
 | `sooner` | That skill's cooldown gets `by` seconds shorter. `all` is every skill |
 | `reset` | That skill is ready at once |
-| `open` | That `opened` skill can be cast for `lasts` seconds, `uses` times |
+| `open` | That `opened` skill can be cast for `lasts` seconds, `uses` times. With `after` not at once: until then other skills can go in between |
 | `gain_mp` | You get MP |
 
 `land`, `burn` and `give` need `after`, a delay from `timing.toml`. `up` or `down` make a step depend on a buff at the cast: it has at least, or less than, `left` seconds left. With `up` also `stacks` (at least) and `most` (at most).

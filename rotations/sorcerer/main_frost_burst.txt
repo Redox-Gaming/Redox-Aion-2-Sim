@@ -2,6 +2,9 @@ name: Main rotation, Frost Burst
 class: sorcerer
 # main.txt with Frost Burst pressed right after Pyroclasm. Only worth it with quick hands.
 
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
 requires:            # besides what it casts
 firestorm spec 4     # Firestorm shortens Hellfire's cooldown
 wish spec 5          # Wish shortens every cooldown
@@ -16,6 +19,7 @@ priority:
 # ---- macro, top half ----
 element_enhancement
 winters_shackles
+winters_illusion     # in the game's Macro it comes out of Shackles' place
 bittercold_wind
 # ---- whenever they are ready: both can go in the macro, in this order ----
 delayed_explosion

@@ -370,11 +370,11 @@ fn whole_fights() {
         got += &format!("damage {damage:.0}, buff seconds {buffs:.3}, idle {idle:.2} s, lowest MP {mp:.1}\n");
     }
     let want = "
-damage 1237001782, buff seconds 9883.520, idle 0.00 s, lowest MP 94183.4
-damage 1078696328, buff seconds 8590.655, idle 192.37 s, lowest MP 94405.5
+damage 1237001782, buff seconds 9883.521, idle 0.00 s, lowest MP 94183.4
+damage 1077842189, buff seconds 8589.122, idle 209.88 s, lowest MP 94421.7
 damage 3333601224, buff seconds 27828.939, idle 0.00 s, lowest MP 89822.2
 damage 1029808516, buff seconds 8458.784, idle 0.00 s, lowest MP 91178.1
-damage 1459093520, buff seconds 14055.927, idle 0.00 s, lowest MP 92722.7
+damage 1467812460, buff seconds 14044.138, idle 0.00 s, lowest MP 92868.0
 damage 861679217, buff seconds 14692.362, idle 373.00 s, lowest MP 8.2
 ";
     assert_eq!(got, want, "got:{got}");

@@ -97,7 +97,7 @@ name = "winters_shackles"
 label = "Winter's Shackles"
 steps = [
   { land = "shackles", after = "winters_shackles" },
-  { open = "winters_illusion", lasts = 3, spec = 4 },
+  { open = "winters_illusion", after = "illusion_opens", lasts = 3, spec = 4 },
   { give = "fragments", after = "fragments", lasts = "fragments_duration", spec = 3 },
 ]
 unlocks = [

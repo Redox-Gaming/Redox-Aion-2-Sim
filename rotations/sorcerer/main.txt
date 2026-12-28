@@ -3,6 +3,9 @@ class: sorcerer
 # Found with tools/search.py, with the numbers after the 2026-12-23 patch, then cut down to what matters.
 # Made for one build. How it compares for yours, only a run with your own character tells.
 
+optional:
+winters_illusion     # its line is skipped without Winter's Shackles 4
+
 requires:            # besides what it casts
 firestorm spec 4     # Firestorm shortens Hellfire's cooldown
 wish spec 5          # Wish shortens every cooldown
@@ -17,6 +20,7 @@ priority:
 # ---- macro, top half ----
 element_enhancement
 winters_shackles
+winters_illusion     # in the game's Macro it comes out of Shackles' place
 bittercold_wind
 # ---- whenever they are ready: both can go in the macro, in this order ----
 delayed_explosion

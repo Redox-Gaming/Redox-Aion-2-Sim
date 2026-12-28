@@ -465,9 +465,9 @@ impl Names<'_> {
             fx.push(FxDef::Gain(x.clone()));
         }
         let (Some(fx), 1) = (fx.pop(), fx.len() + 1) else { return Err("a step does exactly one thing".into()) };
-        // These wait for their time; everything else happens at once.
+        // These wait for their time, and what is opened may; everything else happens at once.
         let waits = matches!(fx, FxDef::Land(..) | FxDef::Burn(..) | FxDef::Give(..));
-        if own.is_some() && waits != l.after.is_some() {
+        if own.is_some() && waits != l.after.is_some() && !matches!(fx, FxDef::Open(..)) {
             return Err(if waits { "needs `after`".into() } else { "happens at once, so it takes no `after`".into() });
         }
         let used = [(l.share.is_some(), matches!(fx, FxDef::Land(..) | FxDef::Burn(..)), "share"), (l.lasts.is_some(), matches!(fx, FxDef::Give(..) | FxDef::Open(..)), "lasts"), (l.until.is_some(), matches!(fx, FxDef::Give(..)), "until"), (l.by.is_some(), matches!(fx, FxDef::Sooner(..) | FxDef::SoonerAll(..) | FxDef::Spend(..)), "by"), (l.add.is_some(), matches!(fx, FxDef::Give(..)), "add"), (l.uses.is_some(), matches!(fx, FxDef::Open(..)), "uses"), (l.stacks.is_some() || l.most.is_some(), l.up.is_some(), "stacks"), (l.left.is_some(), l.up.is_some() || l.down.is_some(), "left")];

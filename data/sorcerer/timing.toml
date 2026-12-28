@@ -55,7 +55,7 @@ chain = 0.55
 hellfire = 0.38
 [gap.winters_shackles]
 default = 0.22
-winters_illusion = 0.40      # guess; never cast sooner than 0.37 s after
+winters_illusion = 0.34      # straight after it, by hand (6 casts). See illusion_opens
 chain = 0.355
 hellfire = 0.31
 [gap.delayed_explosion]
@@ -151,6 +151,7 @@ delayed_debuff_end = 4.34
 delayed_explosion = 4.41
 winters_shackles = 0.24
 winters_illusion = 0.23
+illusion_opens = 0.42        # after Shackles. Held in the Macro, one other skill goes first (30 of 30 casts)
 ice_chain = 0.54             # without its 20% skill speed: 0.633 s at 150.3% speed (24 casts), 0.433 with it at 175.33% (248)
 cold_wave = 0.21             # the same: 0.242 s (22 casts), 0.185 with it (244)
 assault_bombardment = 0.48
@@ -186,6 +187,7 @@ delayed_explosion = 0.28     # the cast in it
 winters_shackles = 0.22
 fragments = 0.20
 winters_illusion = 0.20      # assumed
+illusion_opens = 0.42
 ice_chain = 0.54             # all of it
 glacial_smite = 0.30         # assumed
 divine_burst = 0.24          # guess

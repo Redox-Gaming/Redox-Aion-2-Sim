@@ -148,6 +148,8 @@ pub struct Sim<'a> {
     chains: Vec<(usize, f64)>,
     /// Until when each skill that another one opens is open.
     opened: Times<Skill>,
+    /// And from when.
+    opens: Times<Skill>,
     /// And for how many casts.
     casts_left: Table<Skill, u8>,
     /// Of each buff. Means nothing while it is not up.
@@ -198,6 +200,7 @@ impl<'a> Sim<'a> {
             ready: Times::new(0.0),
             chains: vec![(0, NEVER); c.chains.len()],
             opened: Times::new(NEVER),
+            opens: Times::new(NEVER),
             casts_left: c.skills.map(|_| 0),
             stacks: c.buffs.map(|_| 0),
             last: None,
@@ -649,7 +652,7 @@ impl<'a> Sim<'a> {
     /// Off cooldown, affordable and allowed, ignoring the pause after the last cast.
     fn usable(&self, s: Skill) -> bool {
         let g = &self.m.rules.gates[s];
-        self.ready[g.button] <= self.t + 1e-9 && self.mp >= g.mp && g.yours && g.during.is_none_or(|b| self.up(b) && self.stacks[b] >= g.stacks) && self.its_turn(s, g)
+        self.ready[g.button] <= self.t + 1e-9 && self.mp >= g.mp && g.yours && g.during.is_none_or(|b| self.up(b) && self.stacks[b] >= g.stacks) && self.its_turn(s, g) && self.opens[s] <= self.t + 1e-9
     }
     fn free_at(&self, s: Skill) -> f64 {
         match self.last {
@@ -712,6 +715,10 @@ impl<'a> Sim<'a> {
                     self.end(b);
                     used = Some(b);
                 }
+                Fx::Open(k, ..) => {
+                    self.now(x.fx);
+                    self.opens[k] = after;
+                }
                 other => self.now(other),
             }
         }
@@ -740,6 +747,7 @@ impl<'a> Sim<'a> {
             Fx::Reset(k) => self.ready[k] = self.ready[k].min(t - self.stored(k)),
             Fx::Open(k, lasts, uses) => {
                 self.opened[k] = t + lasts;
+                self.opens[k] = t;
                 self.casts_left[k] = uses;
             }
             Fx::Gain(mp) => self.gain_mp(mp),

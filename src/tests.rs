@@ -276,6 +276,45 @@ fn winters_illusion_follows_shackles() {
     let n = |m: &Model| Sim::new(m, opt(60.0), 1).run(&r).casts[WintersIllusion];
     assert_eq!((n(&m), n(&model())), (3, 0));
 }
+/// Held in the game's Macro another skill goes first: Flame Arrow 0.34 s after Shackles, Illusion at 0.45, Burst at 0.80 (30 casts).
+#[test]
+fn another_skill_fits_between_shackles_and_illusion() {
+    let r = parse("t", "opener:\nwinters_shackles\npriority:\nwinters_illusion\nflame_arrow_chain").unwrap();
+    let start = |speed: &str| {
+        let mut m = with(BARE, &[("winters_shackles", "[1, 4, 5]"), ("combat_speed", speed)]).unwrap();
+        m.jitter = 0.0;
+        let log = Sim::new(&m, opt(3.0), 1).run(&r).log;
+        assert_eq!([log[0].1, log[1].1, log[2].1, log[3].1], [WintersShackles, FlameArrow, WintersIllusion, Burst]);
+        [log[1].0, log[2].0, log[3].0]
+    };
+    for (t, want) in start("75.33").iter().zip([0.355, 0.455, 0.805]) {
+        close(*t, want, 0.011);
+    }
+    // All of it follows the combat speed.
+    for (t, want) in start("50.0").iter().zip([0.355, 0.455, 0.805]) {
+        close(*t, want * 175.33 / 150.0, 0.011);
+    }
+    // With nothing else to press it waits until it opens, and not longer.
+    let alone = parse("t", "opener:\nwinters_shackles\npriority:\nwinters_illusion").unwrap();
+    let mut m = with(BARE, &[("winters_shackles", "[1, 4, 5]"), ("combat_speed", "75.33")]).unwrap();
+    m.jitter = 0.0;
+    let log = Sim::new(&m, opt(3.0), 1).run(&alone).log;
+    assert_eq!(log[1].1, WintersIllusion);
+    close(log[1].0, 0.42, 0.011);
+}
+/// The rotation that ships casts Illusion after every Shackles if the build has it, and runs without it.
+#[test]
+fn the_main_rotation_uses_illusion() {
+    let data = Library::built_in();
+    let r = crate::rotation::load(&data, &root("rotations/sorcerer/main.txt")).unwrap();
+    let casts = |specs: &str| {
+        let c = Sim::new(&with(FULL, &[("winters_shackles", specs)]).unwrap(), opt(120.0), 1).run(&r).casts;
+        (c[WintersShackles], c[WintersIllusion])
+    };
+    let (shackles, illusion) = casts("[1, 4, 5]");
+    assert!(shackles >= 5 && illusion + 1 >= shackles, "{shackles} {illusion}");
+    assert_eq!(casts("[1, 3, 5]").1, 0);
+}
 #[test]
 fn hellfire_burn_refreshes() {
     let m = with(FULL, &[("hellfire", "[2, 4, 5]")]).unwrap();
